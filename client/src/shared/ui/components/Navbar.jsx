@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   RiSunLine,
   RiMoonLine,
@@ -6,7 +6,7 @@ import {
   RiMenuLine,
   RiCloseLine,
 } from "@remixicon/react";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink, Link, useNavigate } from "react-router";
 import useNavbar from "../../hooks/useNavbar";
 
 const Navbar = React.memo(({ isDark: propIsDark, onToggleTheme: propOnToggleTheme, onNavigate }) => {
@@ -17,116 +17,146 @@ const Navbar = React.memo(({ isDark: propIsDark, onToggleTheme: propOnToggleThem
   const isDark = propIsDark !== undefined ? propIsDark : hookIsDark;
   const onToggleTheme = propOnToggleTheme || hookToggleTheme;
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-canvas-bg/90 backdrop-blur-md border-b border-on-surface/10 transition-colors">
-      <div className="h-20 w-full px-gutter lg:px-gutter-desktop flex items-center justify-between gap-space-md">
-        {/* Brand Logo & Home Link */}
-        <div
-          onClick={() => navigate("/")}
-          className="flex items-center gap-space-sm cursor-pointer group shrink-0"
+    <header className="fixed top-0 left-0 right-0 z-50 px-gutter lg:px-gutter-desktop pt-2.5 pb-1 pointer-events-none">
+      <div className="w-full flex items-center pointer-events-auto">
+        {/* Left Interlocking Brand Module */}
+        <Link
+          to="/"
+          className="btn-brutal focus-brutal relative z-20 shrink-0 flex flex-col items-center justify-center bg-surface-container-lowest border-2 border-on-surface rounded-xl px-3 sm:px-4 py-1.5 shadow-[4px_4px_0px_var(--color-on-surface)] hover:-translate-y-0.5 transition-transform"
           title="ARC Home"
+          aria-label="ARC Home"
         >
           <img
             src={isDark ? "/arc_dark_logo.png" : "/arc_logo.png"}
             alt="ARC - Loop & Level Up"
-            className="h-12 sm:h-16 md:h-20 w-auto object-contain transition-transform group-hover:scale-105"
+            className="h-15 sm:h-20 w-auto object-contain"
           />
-        </div>
+        </Link>
 
-        {/* Navigation Tabs */}
-        <nav className="hidden xl:flex items-center gap-space-xs">
-          {NAV_ITEMS.map((item) => {
-            return (
+        {/* Right Connected Console Bar */}
+        <div className="relative z-10 flex-1 min-w-0 -ml-2 pl-4 sm:pl-5 pr-2 sm:pr-3 py-1.5 sm:py-2 bg-surface-container-lowest/95 backdrop-blur-md border-2 border-on-surface rounded-r-xl shadow-[4px_4px_0px_var(--color-on-surface)] flex items-center justify-between gap-2 sm:gap-3">
+          {/* Desktop Navigation Pills */}
+          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-2">
+            {NAV_ITEMS.map((item) => (
               <NavLink
                 end
                 key={item.id}
                 to={item.path}
                 className={({ isActive }) =>
-                  `px-space-sm py-1.5 border border-on-surface uppercase tracking-wider transition-all cursor-pointer font-label-md text-label-md ${
+                  `btn-brutal px-3 py-1.5 rounded-lg border-2 border-on-surface uppercase tracking-wider cursor-pointer font-label-md text-[11px] whitespace-nowrap ${
                     isActive
-                      ? "bg-primary-container text-on-primary-fixed font-bold shadow-[3px_3px_0px_#111116] -translate-y-0.5"
-                      : "bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high active:translate-x-[2px] active:translate-y-[2px]"
+                      ? "bg-primary-container text-on-primary-fixed font-black shadow-[3px_3px_0px_var(--color-on-surface)] -translate-y-0.5"
+                      : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-high shadow-[2px_2px_0px_var(--color-on-surface)]"
                   }`
                 }
               >
                 {item.label}
               </NavLink>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
 
-        {/* Right Stats & Profile Controls */}
-        <div className="flex items-center gap-2 sm:gap-space-sm">
-          {/* Functional Light / Dark Toggle */}
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="flex items-center gap-1.5 px-2 sm:px-space-xs py-1 bg-surface-container-lowest border border-on-surface text-on-surface shadow-[2px_2px_0px_#111116] active:translate-x-[1px] active:translate-y-[1px] font-mono text-[11px] sm:text-label-sm uppercase font-bold hover:bg-surface-container transition-colors cursor-pointer"
-            title="Toggle Light / Dark theme"
-          >
-            {isDark ? (
-              <>
-                <RiSunLine className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFE500]" />
-                <span className="hidden sm:inline">LIGHT</span>
-              </>
-            ) : (
-              <>
-                <RiMoonLine className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-secondary" />
-                <span className="hidden sm:inline">DARK</span>
-              </>
-            )}
-          </button>
-
-          {/* User Profile Badge */}
-          <div
-            onClick={() => {
-              if (typeof onNavigate === "function") {
-                onNavigate("login");
-              } else {
-                navigate("/login");
-              }
-            }}
-            className="flex items-center gap-1 sm:gap-space-xs bg-surface-container-lowest px-1.5 sm:px-2 py-0.5 border border-on-surface shadow-[2px_2px_0px_#111116] sm:shadow-[3px_3px_0px_#111116] cursor-pointer hover:bg-surface-container active:translate-x-[1px] active:translate-y-[1px] transition-all relative"
-            title="Open Dev Handle Claim / Login"
-          >
-            <div className="rounded-full bg-primary flex items-center justify-center p-1">
-              <RiUserFill className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-on-primary" />
-              {archetype  && (
-                <div className="absolute hidden lg:flex -bottom-4 -right-4 sm:-right-5 -rotate-2 px-1 py-0.2 bg-primary-container text-on-primary-fixed font-code-md text-[8px] sm:text-[9px] font-black border border-on-surface shadow-sm pointer-events-none uppercase">
-                  {archetype}
-                </div>
+          {/* Right Controls: Theme Pill + @handle Archetype Pill + Mobile Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 ml-auto">
+            {/* Rounded Theme Pill */}
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="btn-brutal flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-surface-container border-2 border-on-surface text-on-surface shadow-[2px_2px_0px_var(--color-on-surface)] font-mono text-[10px] sm:text-[11px] uppercase font-bold hover:bg-surface-container-high cursor-pointer"
+              title="Toggle Light / Dark theme"
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {isDark ? (
+                <>
+                  <RiSunLine className="w-3.5 h-3.5 text-[#FFE500] shrink-0" />
+                  <span className="hidden sm:inline">LIGHT</span>
+                </>
+              ) : (
+                <>
+                  <RiMoonLine className="w-3.5 h-3.5 text-on-surface shrink-0" />
+                  <span className="hidden sm:inline">DARK</span>
+                </>
               )}
-            </div>
+            </button>
 
-            <span className="hidden md:inline font-code-md text-label-sm font-bold text-on-surface">
-              {handle || "@dev_handle"}
-            </span>
-          </div>
-
-          {/* Cool Neo-Brutalist Mobile Menu Toggle Button */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="xl:hidden flex items-center justify-center p-1.5 bg-surface-container-lowest border-2 border-on-surface text-on-surface shadow-[2px_2px_0px_#111116] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none hover:bg-surface-container transition-all cursor-pointer font-mono"
-            aria-label="Toggle Navigation Menu"
-            title="Toggle Console Menu"
-          >
-            {mobileMenuOpen ? (
-              <RiCloseLine className="w-4 h-4 text-secondary" />
-            ) : (
-              <span className="flex items-center font-bold text-xs tracking-tighter">
-                <RiMenuLine className="w-4 h-4" />
+            {/* User Handle + Hot-Pink Archetype Pill */}
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof onNavigate === "function") {
+                  onNavigate("login");
+                } else {
+                  navigate("/login");
+                }
+              }}
+              className="btn-brutal flex items-center gap-1.5 sm:gap-2 bg-surface-container-lowest px-2 sm:px-2.5 py-1 rounded-lg border-2 border-on-surface shadow-[3px_3px_0px_var(--color-on-surface)] cursor-pointer hover:bg-surface-container"
+              title="Open Dev Handle Claim / Login"
+              aria-label={`Profile ${handle || "@dev_handle"}${archetype ? `, ${archetype}` : ""}`}
+            >
+              <span className="md:hidden rounded-full bg-primary flex items-center justify-center p-1 shrink-0">
+                <RiUserFill className="w-3 h-3 text-on-primary" />
               </span>
-            )}
-          </button>
+
+              <span className="hidden md:inline font-code-md text-xs font-bold text-on-surface truncate max-w-[120px]">
+                {handle || "@dev_handle"}
+              </span>
+
+              {archetype && (
+                <span className="hidden lg:inline-flex items-center px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-code-md text-[9px] font-black uppercase tracking-wider border border-on-surface shrink-0">
+                  {archetype}
+                </span>
+              )}
+            </button>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="btn-brutal xl:hidden flex items-center justify-center p-1.5 rounded-lg bg-surface-container-lowest border-2 border-on-surface text-on-surface shadow-[2px_2px_0px_var(--color-on-surface)] hover:bg-surface-container cursor-pointer font-mono"
+              aria-label={mobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              title="Toggle Console Menu"
+            >
+              {mobileMenuOpen ? (
+                <RiCloseLine className="w-4 h-4 text-secondary" />
+              ) : (
+                <RiMenuLine className="w-4 h-4" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Cool Console-Website Mobile Navigation Drawer */}
+      {/* Responsive Floating Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-canvas-bg border-b-2 border-on-surface px-4 py-3 shadow-[0px_4px_0px_#111116]">
-          
-          <nav className="flex flex-col gap-2">
+        <div
+          id="mobile-nav-drawer"
+          className="xl:hidden pointer-events-auto animate-drawer-enter mt-2 bg-surface-container-lowest border-2 border-on-surface rounded-xl p-3 shadow-[5px_5px_0px_var(--color-on-surface)] max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain bg-blue-600"
+        >
+          {(handle || archetype) && (
+            <div className="md:hidden flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-on-surface/15">
+              <span className="font-code-md text-xs font-bold text-on-surface truncate">
+                {handle || "@dev_handle"}
+              </span>
+              {archetype && (
+                <span className="px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-code-md text-[9px] font-black border border-on-surface uppercase shrink-0">
+                  {archetype}
+                </span>
+              )}
+            </div>
+          )}
+
+          <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 end
@@ -134,10 +164,10 @@ const Navbar = React.memo(({ isDark: propIsDark, onToggleTheme: propOnToggleThem
                 to={item.path}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `px-3 py-2 border-2 border-on-surface uppercase tracking-wider transition-all font-mono text-xs flex items-center justify-between ${
+                  `btn-brutal px-3 py-2 rounded-lg border-2 border-on-surface uppercase tracking-wider font-mono text-xs flex items-center justify-between ${
                     isActive
-                      ? "bg-primary-container text-on-primary-fixed font-black shadow-[3px_3px_0px_#111116] -translate-y-0.5"
-                      : "bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container shadow-[2px_2px_0px_#111116] active:translate-x-[1px] active:translate-y-[1px]"
+                      ? "bg-primary-container text-on-primary-fixed font-black shadow-[3px_3px_0px_var(--color-on-surface)] -translate-y-0.5"
+                      : "bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container shadow-[2px_2px_0px_var(--color-on-surface)]"
                   }`
                 }
               >

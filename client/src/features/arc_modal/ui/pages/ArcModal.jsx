@@ -336,12 +336,6 @@ const ArcModal = ({}) => {
                   <div className="bg-[#1b1c22] px-3 py-2 border-b-2 border-on-surface flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <TricolourDisplayButton />
-
-                      <span className="font-code-md text-xs font-bold text-primary-container pl-2 tracking-wide uppercase">
-                        //
-                        {currentApproach?.language?.toUpperCase() || "PYTHON"}
-                        _IMPLEMENTATION
-                      </span>
                     </div>
 
                     {/* Language Selector */}

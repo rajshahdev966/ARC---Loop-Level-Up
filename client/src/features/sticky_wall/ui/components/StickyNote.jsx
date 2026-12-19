@@ -21,18 +21,21 @@ const StickyNote = ({ note, isFlipped }) => {
     useContext(StickyNotesContext);
   return (
     <div
-      key={note.id}
-      className={`group [perspective:1200px] ${note.tilt} hover:rotate-0 transition-transform duration-300`}
+      className={`group sticky-note-card [perspective:1200px] ${note.tilt || ""} transition-transform duration-300`}
     >
       <div
-        className="relative w-full min-h-[380px] transition-transform duration-500 [transform-style:preserve-3d]"
+        className="sticky-note-flip relative w-full min-h-[380px] [transform-style:preserve-3d]"
         style={{
           transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
         }}
       >
         {/* Front Face */}
         <div
-          className={`absolute inset-0 w-full h-full ${note.bgFront} text-[#111116] p-space-lg flex flex-col justify-between border-2 border-on-surface shadow-[4px_4px_0px_#111116] [backface-visibility:hidden]`}
+          aria-hidden={Boolean(isFlipped)}
+          inert={Boolean(isFlipped)}
+          className={`sticky-note-face absolute inset-0 w-full h-full ${note.bgFront} text-[#111116] p-space-lg flex flex-col justify-between border-2 border-on-surface shadow-[4px_4px_0px_var(--color-on-surface)] [backface-visibility:hidden] transition-shadow duration-200 ${
+            isFlipped ? "pointer-events-none" : ""
+          }`}
         >
           {/* Pushpin or Tape */}
           <div
@@ -59,22 +62,23 @@ const StickyNote = ({ note, isFlipped }) => {
             )}
           </div>
 
-          <div className="mt-4 space-y-space-xs pt-4">
-            <h3 className="font-display-md text-headline-md text-[#111116] pt-1 leading-tight font-bold">
+          <div className="mt-4 space-y-space-xs pt-5 pr-12 min-w-0">
+            <h3 className="font-display-md text-headline-md text-[#111116] pt-1 leading-tight font-bold break-words">
               {note.title}
             </h3>
-            <p className="font-body-lg text-body-md text-[#111116]/90 pt-space-xs leading-relaxed italic font-medium">
+            <p className="font-body-lg text-body-md text-[#111116]/90 pt-space-xs leading-relaxed italic font-medium line-clamp-4 break-words">
               {note.quote}
             </p>
           </div>
 
-          <div className="pt-space-md flex items-center justify-between">
+          <div className="pt-space-md flex items-center justify-between gap-2 border-t border-[#111116]/15">
             <button
               type="button"
               onClick={() => toggleFlip(note.id)}
-              className="flex items-center gap-1 bg-[#111116] text-white px-3 py-1.5 font-label-md text-label-sm uppercase font-bold border border-on-surface shadow-[2px_2px_0px_#111116] hover:bg-primary hover:text-on-primary transition-colors cursor-pointer active:translate-x-[1px] active:translate-y-[1px]"
+              aria-label={`Flip ${note.title} to code snippet`}
+              className="btn-brutal flex items-center gap-1.5 bg-[#111116] text-white px-3 py-1.5 font-label-md text-label-sm uppercase font-bold border border-on-surface shadow-[2px_2px_0px_var(--color-on-surface)] hover:bg-primary hover:text-on-primary cursor-pointer"
             >
-              <span>Code 📄</span>
+              <span>FLIP TO CODE</span>
               <RiArrowLeftRightLine className="w-3.5 h-3.5" />
             </button>
 
@@ -83,9 +87,9 @@ const StickyNote = ({ note, isFlipped }) => {
               <button
                 type="button"
                 onClick={() => onEdit(note.id)}
-                className="w-8 h-8 flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-surface shadow-[2px_2px_0px_#111116] hover:bg-primary-container hover:text-on-primary-fixed active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
+                className="btn-brutal w-9 h-9 flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-surface shadow-[2px_2px_0px_var(--color-on-surface)] hover:bg-primary-container hover:text-on-primary-fixed cursor-pointer"
                 title="Edit Note"
-                aria-label="Edit Note"
+                aria-label={`Edit ${note.title}`}
               >
                 <RiEdit2Line className="w-4 h-4" />
               </button>
@@ -93,9 +97,9 @@ const StickyNote = ({ note, isFlipped }) => {
               <button
                 type="button"
                 onClick={() => onDelete(note.id)}
-                className="w-8 h-8 flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-surface shadow-[2px_2px_0px_#111116] hover:bg-error hover:text-on-error active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
+                className="btn-brutal w-9 h-9 flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-surface shadow-[2px_2px_0px_var(--color-on-surface)] hover:bg-error hover:text-on-error cursor-pointer"
                 title="Delete Note"
-                aria-label="Delete Note"
+                aria-label={`Delete ${note.title}`}
               >
                 <RiDeleteBinLine className="w-4 h-4" />
               </button>
@@ -104,7 +108,13 @@ const StickyNote = ({ note, isFlipped }) => {
         </div>
 
         {/* Back Face */}
-        <div className="absolute inset-0 w-full h-full bg-inverse-surface text-inverse-on-surface p-space-md sm:p-space-lg flex flex-col justify-between border-2 border-on-surface shadow-[4px_4px_0px_#111116] [transform:rotateY(180deg)] [backface-visibility:hidden]">
+        <div
+          aria-hidden={!isFlipped}
+          inert={!isFlipped}
+          className={`sticky-note-face absolute inset-0 w-full h-full bg-inverse-surface text-inverse-on-surface p-space-md sm:p-space-lg flex flex-col justify-between border-2 border-on-surface shadow-[4px_4px_0px_var(--color-on-surface)] [transform:rotateY(180deg)] [backface-visibility:hidden] ${
+            isFlipped ? "" : "pointer-events-none"
+          }`}
+        >
           <div className="flex flex-col h-full justify-between">
             {/* Top Bar with pattern label, language pill & copy action */}
 
@@ -153,9 +163,10 @@ const StickyNote = ({ note, isFlipped }) => {
               <button
                 type="button"
                 onClick={() => toggleFlip(note.id)}
-                className="flex items-center gap-1 bg-on-background text-surface px-3 py-1.5 font-label-md text-label-sm uppercase font-bold border border-on-surface shadow-[2px_2px_0px_#111116] hover:bg-primary transition-colors cursor-pointer active:translate-x-[1px] active:translate-y-[1px]"
+                aria-label={`Flip ${note.title} back to note`}
+                className="btn-brutal flex items-center gap-1.5 bg-on-background text-surface px-3 py-1.5 font-label-md text-label-sm uppercase font-bold border border-on-surface shadow-[2px_2px_0px_var(--color-on-surface)] hover:bg-primary cursor-pointer"
               >
-                <span>Back</span>
+                <span>NOTE</span>
                 <RiRestartLine className="w-3.5 h-3.5" />
               </button>
 
@@ -164,17 +175,18 @@ const StickyNote = ({ note, isFlipped }) => {
                 <button
                   type="button"
                   onClick={() => onEdit(note.id)}
-                  className="w-8 h-8 flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-surface shadow-[2px_2px_0px_#111116] hover:bg-primary-container hover:text-on-primary-fixed active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
+                  className="btn-brutal w-9 h-9 flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-surface shadow-[2px_2px_0px_var(--color-on-surface)] hover:bg-primary-container hover:text-on-primary-fixed cursor-pointer"
                   title="Edit Note"
-                  aria-label="Edit Note"
+                  aria-label={`Edit ${note.title}`}
                 >
                   <RiEdit2Line className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="flex items-center gap-1 bg-surface-container-lowest text-on-surface px-2 py-0.5 font-label-sm text-[10px] uppercase font-bold border border-on-surface shadow-[2px_2px_0px_#111116] hover:bg-primary-container hover:text-on-primary-fixed active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
+                  className="btn-brutal flex items-center gap-1 bg-surface-container-lowest text-on-surface px-2.5 py-1 font-label-sm text-[10px] uppercase font-bold border border-on-surface shadow-[2px_2px_0px_var(--color-on-surface)] hover:bg-primary-container hover:text-on-primary-fixed cursor-pointer"
                   title="Copy code snippet"
+                  aria-label={copied ? "Code copied" : "Copy code snippet"}
                 >
                   {copied ? (
                     <>

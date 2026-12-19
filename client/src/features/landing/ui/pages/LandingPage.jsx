@@ -114,13 +114,6 @@ class Solution:
         {/* 2. HERO SECTION                                                          */}
         {/* ========================================================================= */}
         <section className="w-full pt-6 sm:pt-12 pb-16 flex flex-col items-center text-center">
-          {/* System Alert Pill */}
-          <div className="inline-flex items-center gap-2 bg-[#ff007f] text-white border-2 border-on-surface shadow-[3px_3px_0px_#111116] px-3 py-1 text-xs font-mono font-black uppercase tracking-wider mb-6 -rotate-1 hover:rotate-0 transition-transform">
-            <RiFireFill className="w-3.5 h-3.5 text-[#D4FF00]" />
-            <span>
-              // SYSTEM ALERT: ACCEPTANCE RATE DOWN 41% // DEVS ARE COOKED
-            </span>
-          </div>
 
           {/* Massive 3D Brutalist Display Heading */}
           <h1 className="font-display font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[0.95] text-on-surface uppercase ">
