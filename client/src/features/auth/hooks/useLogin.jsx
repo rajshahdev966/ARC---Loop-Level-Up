@@ -1,79 +1,101 @@
-import {
-  RiFlashlightFill,
-  RiShieldCheckLine,
-  RiSkullLine,
-  RiFireFill,
-  RiRestartLine,
-  RiToolsLine,
-  RiArrowLeftRightLine,
-  RiSearchEyeLine,
-  RiWindow2Line,
-  RiLayoutGridLine,
-  RiNodeTree,
-  RiLinksLine,
-  RiHashtag,
-  RiStackLine,
-  RiListOrdered,
-  RiGitBranchLine,
-  RiCoinLine,
-  RiAlarmWarningLine,
-  RiInfinityFill,
-  RiBookmarkLine,
-  RiTimerFlashLine,
-  RiDatabase2Line,
-  RiCpuLine,
-  RiBugLine,
-  RiLightbulbFlashLine,
-  RiRouteLine,
-  RiBarChartBoxLine,
-} from "@remixicon/react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router";
-import { addArchetype, addHandle } from "../state/authSlice";
 import { toast } from "react-toastify";
+import { loginUser, normalizeApiError } from "../api/authApi";
+import { setSession } from "../state/authSlice";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const HANDLE_REGEX = /^@[a-zA-Z0-9_]+$/;
 
 const useLogin = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const ARCHETYPES = [
-    // -- original --
-    { id: "o1", label: "O(1) Whisperer", icon: RiFlashlightFill },
-    { id: "cooker", label: "LeetCode Cooker", icon: RiFireFill },
-    { id: "recursion", label: "Recursion Friend", icon: RiRestartLine },
-    { id: "leak", label: "Leak Mechanic", icon: RiToolsLine },
 
-    // -- structures --
-    { id: "dp-table", label: "DP Table Tactician", icon: RiLayoutGridLine },
-    { id: "hash-map", label: "Hash Map Menace", icon: RiHashtag },
-    { id: "heap", label: "Heap Hype Beast", icon: RiBarChartBoxLine },
+  const [mode, setMode] = useState("handle");
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [rememberTerminal, setRememberTerminal] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
 
-    // -- techniques --
-    { id: "backtracking", label: "Backtracking Bestie", icon: RiGitBranchLine },
-    { id: "greedy", label: "Greedy Algorithm Gremlin", icon: RiCoinLine },
+  const handleModeChange = (nextMode) => {
+    setMode(nextMode);
+    setFormError("");
+    setFieldErrors({});
+  };
 
-    // -- mindset / complexity --
-    { id: "edge-case", label: "Edge Case Enforcer", icon: RiAlarmWarningLine },
-    { id: "big-o", label: "Big O Believer", icon: RiInfinityFill },
+  const validate = () => {
+    const nextErrors = {};
+    const trimmed = identifier.trim();
 
-    { id: "debugger", label: "Debugging Dweller", icon: RiBugLine },
-  ];
+    if (!trimmed) {
+      nextErrors.identifier =
+        mode === "email" ? "Email address is required." : "@Handle is required.";
+    } else if (mode === "email" && !EMAIL_REGEX.test(trimmed)) {
+      nextErrors.identifier = "Enter a valid email address.";
+    } else if (mode === "handle") {
+      const normalized = trimmed.startsWith("@") ? trimmed : `@${trimmed}`;
+      if (!HANDLE_REGEX.test(normalized)) {
+        nextErrors.identifier =
+          "Handle may only contain letters, numbers, and underscores.";
+      }
+    }
 
-  const [handle, setHandle] = useState("@dev_arc");
-  const [selectedArchetype, setSelectedArchetype] = useState("O(1) Whisperer");
+    if (!password) {
+      nextErrors.password = "Password is required.";
+    }
 
-  const handleSubmit = () => {
-    dispatch(addHandle(handle));
-    dispatch(addArchetype(selectedArchetype));
-    navigate("/main");
-    toast.success("Handle Created");
-    localStorage.setItem("handle", handle);
-    localStorage.setItem("archetype", selectedArchetype);
-    
-  }
+    return nextErrors;
+  };
+
+  const handleSubmit = async (e) => {
+    if (e) e.preventDefault();
+    setFormError("");
+    setFieldErrors({});
+
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
+      setFormError(Object.values(validationErrors)[0]);
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+      const data = await loginUser({
+        mode,
+        identifier: identifier.trim(),
+        password,
+        remember: rememberTerminal,
+      });
+
+      dispatch(setSession(data));
+      toast.success(`Welcome back, ${data.user.handle}`);
+      navigate("/main");
+    } catch (err) {
+      const parsed = normalizeApiError(err);
+      setFormError(parsed.message);
+      setFieldErrors(parsed.fieldErrors);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return {
-    ARCHETYPES, handle, setHandle, selectedArchetype, setSelectedArchetype, handleSubmit
+    mode,
+    setMode: handleModeChange,
+    identifier,
+    setIdentifier,
+    password,
+    setPassword,
+    rememberTerminal,
+    setRememberTerminal,
+    isSubmitting,
+    formError,
+    fieldErrors,
+    handleSubmit,
   };
 };
 

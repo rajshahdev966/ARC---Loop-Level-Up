@@ -1,166 +1,151 @@
-import React, { useState } from "react";
-import {
-  RiFlashlightFill,
-  RiShieldCheckLine,
-  RiSkullLine,
-  RiFireFill,
-  RiRestartLine,
-  RiToolsLine,
-  RiArrowLeftRightLine,
-  RiSearchEyeLine,
-  RiWindow2Line,
-  RiLayoutGridLine,
-  RiNodeTree,
-  RiLinksLine,
-  RiHashtag,
-  RiStackLine,
-  RiListOrdered,
-  RiGitBranchLine,
-  RiCoinLine,
-  RiAlarmWarningLine,
-  RiInfinityFill,
-  RiBookmarkLine,
-  RiTimerFlashLine,
-  RiDatabase2Line,
-  RiCpuLine,
-  RiBugLine,
-  RiLightbulbFlashLine,
-  RiRouteLine,
-  RiBarChartBoxLine,
-} from "@remixicon/react";
+import React from "react";
+import { Link } from "react-router";
+import { RiArrowRightLine, RiTerminalBoxLine } from "@remixicon/react";
 import useLogin from "../../hooks/useLogin";
+import AuthShell from "../components/AuthShell";
+import PasswordField from "../components/PasswordField";
+import FormErrorBanner from "../components/FormErrorBanner";
 
 const LoginPage = () => {
   const {
-    ARCHETYPES,
-    handle,
-    setHandle,
-    selectedArchetype,
-    setSelectedArchetype,
-    handleSubmit
+    mode,
+    setMode,
+    identifier,
+    setIdentifier,
+    password,
+    setPassword,
+    rememberTerminal,
+    setRememberTerminal,
+    isSubmitting,
+    formError,
+    fieldErrors,
+    handleSubmit,
   } = useLogin();
 
   return (
-    <div className="min-h-screen w-full bg-canvas-bg desk-grid flex items-center justify-center p-4 selection:bg-primary-container selection:text-on-primary-fixed">
-      {/* Centered Identity Forge Card */}
-      <div className="relative w-full max-w-[520px] bg-surface-container-lowest border-2 border-on-surface shadow-[8px_8px_0px_#111116] p-5 sm:p-6 text-on-surface">
-        {/* Top Attached Tag: ARC // IDENTITY FORGE */}
-        <div className="absolute -top-3.5 left-4 sm:left-6 px-2.5 py-0.5 bg-primary-container text-on-primary-fixed border-2 border-on-surface shadow-[2px_2px_0px_#111116] flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-on-primary-fixed inline-block" />
-          <span className="font-mono text-[11px] font-black tracking-wider uppercase">
-            ARC
-          </span>
+    <AuthShell tapeLabel="TERMINAL_01" maxWidth="max-w-[460px]">
+      <div className="pt-2">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-surface-container-high border border-on-surface font-mono text-[10px] font-bold uppercase tracking-wider text-on-surface mb-3">
+          <RiTerminalBoxLine className="w-3.5 h-3.5 text-secondary" />
+          <span>AUTH // SESSION_INIT</span>
         </div>
 
-        {/* Section 1: Header Row */}
-        <div className="flex items-center justify-between pt-1 pb-3.5 border-b border-on-surface/10">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 bg-secondary inline-block" />
-            <h1 className="font-mono text-xs font-black uppercase tracking-wider text-on-surface">
-              CLAIM YOUR DEV HANDLE
-            </h1>
-          </div>
-        </div>
-
-        {/* Section 2: Permanent Dev Handle Box */}
-        <div className="mt-4">
-          <div className="flex items-center justify-between mb-1.5">
-            <div className="flex items-center gap-1 text-on-surface font-mono text-xs font-bold uppercase tracking-wide">
-              <span className="text-on-surface-variant font-bold">@</span>
-              <span>DEV HANDLE</span>
-            </div>
-          </div>
-
-          {/* Input & URL Card Container */}
-          <div className="border-2 border-on-surface shadow-[2px_2px_0px_#111116] overflow-hidden">
-            {/* Input Row */}
-            <div className="bg-[#F0ECF4] dark:bg-surface-container-high px-3 py-2 flex items-center justify-between gap-2 border-b border-on-surface/20">
-              <input
-                type="text"
-                value={handle}
-                onChange={(e) => setHandle(e.target.value)}
-                className="bg-transparent font-mono text-lg font-bold text-on-surface outline-none w-full placeholder:text-on-surface-variant/50"
-                placeholder="@dev_handle"
-              />
-            </div>
-
-            {/* Public URL Sub-bar */}
-            {/* <div className="bg-[#EAE7EE] dark:bg-surface-container px-3 py-1.5 flex items-center justify-between font-mono text-[11px]">
-              <span className="text-on-surface-variant">
-                ∞ PUBLIC URL:{" "}
-                <span className="text-on-surface font-bold">
-                  arc.dev/{handle.replace(/^@/, "")}
-                </span>
-              </span>
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="text-secondary font-black hover:underline uppercase cursor-pointer"
-              >
-                {copied ? "[COPIED!]" : "[COPY]"}
-              </button>
-            </div> */}
-          </div>
-        </div>
-
-        {/* Section 3: Dev Archetype Badges */}
-        <div className="mt-5">
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-1 text-on-surface font-mono text-xs font-bold uppercase tracking-wide">
-              <span className="text-on-surface-variant font-bold">@</span>
-              <span>DEV ARCHETYPE BADGE</span>
-            </div>
-            <span className="font-mono text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">
-              CHOOSE ANY ONE
-            </span>
-          </div>
-
-          {/* Badges Grid (2 cols x 3 rows) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {ARCHETYPES.map((badge) => {
-              const isSelected = selectedArchetype === badge.label;
-              const Icon = badge.icon;
-              return (
-                <button
-                  key={badge.id}
-                  type="button"
-                  onClick={() => setSelectedArchetype(badge.label)}
-                  className={`w-full px-2.5 py-2 flex items-center gap-2 text-left font-mono text-xs transition-all cursor-pointer truncate ${
-                    isSelected
-                      ? "bg-primary-container text-on-primary-fixed border-2 border-on-surface font-bold shadow-[2px_2px_0px_#111116] -translate-y-0.5"
-                      : "bg-surface-container-lowest text-on-surface border border-on-surface font-medium hover:bg-surface-container-high"
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{badge.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Section 4: Action Buttons */}
-        <div className="mt-5 flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => handleSubmit()}
-            className="flex-1 py-3 px-3 sm:px-4 bg-primary-container text-on-primary-fixed border-2 border-on-surface shadow-[4px_4px_0px_#111116] font-mono text-xs sm:text-sm font-black uppercase tracking-wide flex items-center justify-center gap-2 hover:brightness-105 active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#111116] transition-all cursor-pointer"
-          >
-            <RiFlashlightFill className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            <span className="truncate">STAMP &amp; CLAIM HANDLE</span>
-          </button>
-        </div>
-
-        {/* Section 5: Card Footer */}
-        <div className="flex items-center justify-between pt-4 mt-4 border-t border-on-surface/10 font-mono text-[11px] text-on-surface-variant font-bold">
-          <div className="flex items-center gap-1.5">
-            <RiShieldCheckLine className="w-3.5 h-3.5 text-on-surface-variant" />
-            <span>Verifiable Hacker Credentials</span>
-          </div>
-          <span>ARC-TERMS v1.9</span>
-        </div>
+        <h1 className="font-display-md text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-on-surface leading-tight">
+          WELCOME BACK, OPERATOR
+        </h1>
+        <p className="font-body-md text-on-surface-variant mt-1.5">
+          Sign in with your handle or email and password to resume your ARC session.
+        </p>
       </div>
-    </div>
+
+      {/* Mode Switcher: @HANDLE | EMAIL */}
+      <div
+        role="group"
+        aria-label="Login method"
+        className="mt-5 grid grid-cols-2 gap-1.5 p-1 bg-surface-container-high border-2 border-on-surface"
+      >
+        <button
+          type="button"
+          aria-pressed={mode === "handle"}
+          onClick={() => setMode("handle")}
+          className={`btn-brutal py-1.5 font-mono text-xs uppercase tracking-wider cursor-pointer ${
+            mode === "handle"
+              ? "bg-primary-container text-on-primary-fixed font-black border-2 border-on-surface shadow-[2px_2px_0px_var(--color-on-surface)]"
+              : "text-on-surface-variant font-bold hover:text-on-surface border-2 border-transparent"
+          }`}
+        >
+          @HANDLE
+        </button>
+
+        <button
+          type="button"
+          aria-pressed={mode === "email"}
+          onClick={() => setMode("email")}
+          className={`btn-brutal py-1.5 font-mono text-xs uppercase tracking-wider cursor-pointer ${
+            mode === "email"
+              ? "bg-primary-container text-on-primary-fixed font-black border-2 border-on-surface shadow-[2px_2px_0px_var(--color-on-surface)]"
+              : "text-on-surface-variant font-bold hover:text-on-surface border-2 border-transparent"
+          }`}
+        >
+          EMAIL
+        </button>
+      </div>
+
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+        <div>
+          <label
+            htmlFor="login-identifier"
+            className="inline-block px-2 py-0.5 mb-1.5 bg-primary-container text-on-primary-fixed border border-on-surface font-mono text-[11px] font-black uppercase tracking-wide"
+          >
+            {mode === "email" ? "Email Address" : "@Handle"}
+          </label>
+
+          <input
+            id="login-identifier"
+            type={mode === "email" ? "email" : "text"}
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            autoComplete={mode === "email" ? "email" : "username"}
+            aria-invalid={Boolean(fieldErrors.identifier)}
+            aria-describedby={fieldErrors.identifier ? "login-identifier-error" : undefined}
+            placeholder={mode === "email" ? "operator@arc.dev" : "@o_one_wizard"}
+            className="focus-brutal w-full px-3 py-2.5 bg-surface-container-low border-2 border-on-surface font-code-md text-sm font-bold text-on-surface placeholder:text-on-surface-variant/60 shadow-[3px_3px_0px_var(--color-on-surface)]"
+          />
+
+          {fieldErrors.identifier && (
+            <p
+              id="login-identifier-error"
+              role="alert"
+              className="mt-1.5 font-mono text-[11px] font-bold text-error"
+            >
+              {fieldErrors.identifier}
+            </p>
+          )}
+        </div>
+
+        <PasswordField
+          id="login-password"
+          label="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          autoComplete="current-password"
+          placeholder="Enter your password"
+          error={fieldErrors.password}
+        />
+
+        <label className="flex items-center gap-2 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={rememberTerminal}
+            onChange={(e) => setRememberTerminal(e.target.checked)}
+            className="w-4 h-4 accent-[#506600] border-2 border-on-surface cursor-pointer"
+          />
+          <span className="font-mono text-xs text-on-surface-variant font-medium">
+            Remember this terminal (7 days)
+          </span>
+        </label>
+
+        <FormErrorBanner id="login-form-error" message={formError} />
+
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="btn-brutal w-full py-2.5 px-4 bg-primary-container text-on-primary-fixed border-2 border-on-surface shadow-[4px_4px_0px_var(--color-on-surface)] font-mono text-xs sm:text-sm uppercase font-black tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          <span>{isSubmitting ? "INITIALIZING SESSION..." : "ENTER WAR ROOM"}</span>
+          {!isSubmitting && <RiArrowRightLine className="w-4 h-4" />}
+        </button>
+      </form>
+
+      <div className="mt-6 pt-4 border-t border-dashed border-on-surface/30 text-center">
+        <Link
+          to="/register"
+          className="focus-brutal font-mono text-xs font-bold text-on-surface hover:text-secondary underline underline-offset-4"
+        >
+          New to ARC? Claim your handle -&gt;
+        </Link>
+      </div>
+    </AuthShell>
   );
 };
 

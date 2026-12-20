@@ -1,6 +1,11 @@
-import LandingPage from "../features/landing/ui/pages/LandingPage"
-import LoginPage from "../features/auth/ui/pages/LoginPage"
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { createBrowserRouter, RouterProvider } from "react-router";
+import LandingPage from "../features/landing/ui/pages/LandingPage";
+import LoginPage from "../features/auth/ui/pages/LoginPage";
+import RegisterPage from "../features/auth/ui/pages/RegisterPage";
+import { fetchCurrentUser } from "../features/auth/api/authApi";
+import { clearAuthSession, setSession } from "../features/auth/state/authSlice";
 import VisionBoard from "../features/vission_board/ui/pages/VisionBoard"
 import AuthProtected from "./protected/AuthProtected"
 import VisionProtected from "./protected/VisionProtected"
@@ -26,6 +31,16 @@ const router = createBrowserRouter([
             {
                 path: "",
                 element: <LoginPage />
+            }
+        ]
+    },
+    {
+        path: '/register',
+        element: <AuthProtected />,
+        children: [
+            {
+                path: "",
+                element: <RegisterPage />
             }
         ]
     },
@@ -61,7 +76,30 @@ const router = createBrowserRouter([
 ])
 
 const AppRoutes = () => {
-    return <RouterProvider router={router} />
-}
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    let active = true;
+    fetchCurrentUser()
+      .then((data) => {
+        if (active && data?.user) {
+          dispatch(setSession(data));
+        } else if (active) {
+          dispatch(clearAuthSession());
+        }
+      })
+      .catch(() => {
+        if (active) {
+          dispatch(clearAuthSession());
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [dispatch]);
+
+  return <RouterProvider router={router} />;
+};
 
 export default AppRoutes;

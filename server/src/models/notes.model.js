@@ -55,7 +55,6 @@ const notesSchema = new mongoose.Schema({
     },
 }, {timestamps: true});
 
-
 const notesModel = mongoose.model("notes", notesSchema);
 
 export default notesModel;

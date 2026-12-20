@@ -94,13 +94,15 @@ const Navbar = React.memo(({ isDark: propIsDark, onToggleTheme: propOnToggleThem
               onClick={() => {
                 if (typeof onNavigate === "function") {
                   onNavigate("login");
-                } else {
+                } else if (!handle || !archetype) {
                   navigate("/login");
+                } else {
+                  navigate("/main");
                 }
               }}
               className="btn-brutal flex items-center gap-1.5 sm:gap-2 bg-surface-container-lowest px-2 sm:px-2.5 py-1 rounded-lg border-2 border-on-surface shadow-[3px_3px_0px_var(--color-on-surface)] cursor-pointer hover:bg-surface-container"
-              title="Open Dev Handle Claim / Login"
-              aria-label={`Profile ${handle || "@dev_handle"}${archetype ? `, ${archetype}` : ""}`}
+              title={!handle || !archetype ? "Login to ARC" : "Open Vision Board"}
+              aria-label={!handle || !archetype ? "Login to ARC" : `Profile ${handle}, ${archetype}`}
             >
               <span className="md:hidden rounded-full bg-primary flex items-center justify-center p-1 shrink-0">
                 <RiUserFill className="w-3 h-3 text-on-primary" />
