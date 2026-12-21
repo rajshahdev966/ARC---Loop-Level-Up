@@ -660,51 +660,6 @@ class Solution:
               </div>
             </div>
           </div>
-
-          {/* Wide Banner: Wrapped & Dev Flex Cards */}
-          <div className="mt-6 w-full bg-[#111116] text-white border-2 border-on-surface p-6 sm:p-8 shadow-[6px_6px_0px_#111116] text-left flex flex-col lg:flex-row items-center justify-between gap-6">
-            <div className="max-w-2xl">
-              <div className="inline-block bg-[#D4FF00] text-[#111116] px-2 py-0.5 font-mono text-[10px] font-black uppercase mb-2">
-                ANNUAL DOSSIER PREVIEW
-              </div>
-              <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-white">
-                DSA GLOW-UP WRAPPED & DEV FLEX CARDS
-              </h3>
-              <p className="font-body text-sm sm:text-base text-zinc-400 mt-2">
-                Turn your brutal late-night grind sessions into verified,
-                aesthetic badges. Show recruiters concrete proof of grit,
-                multi-approach iteration, and continuous refinement.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2 font-mono text-xs text-zinc-400">
-                <span className="bg-zinc-800 px-2 py-1 border border-zinc-700">
-                  // SPOTIFY-WRAPPED STYLE
-                </span>
-                <span className="bg-zinc-800 px-2 py-1 border border-zinc-700">
-                  // RECRUITER EVIDENCE
-                </span>
-                <span className="bg-zinc-800 px-2 py-1 border border-zinc-700">
-                  // 20-DAY COUNTDOWN ENGINE
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-center sm:items-end w-full lg:w-auto">
-              <div className="bg-[#D4FF00] text-[#111116] border-2 border-white p-4 shadow-[4px_4px_0px_white] font-mono text-center mb-3">
-                <span className="block text-[10px] font-black uppercase">
-                  AVERAGE EFFICIENCY GLOW-UP
-                </span>
-                <span className="font-display font-black text-3xl sm:text-4xl text-[#111116]">
-                  +93.4%
-                </span>
-              </div>
-              <button
-                onClick={() => navigate("/main/wrapped")}
-                className="w-full sm:w-auto py-3 px-6 bg-[#ff007f] text-white border-2 border-white font-mono text-xs font-black uppercase shadow-[3px_3px_0px_white] hover:bg-[#e00070] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
-              >
-                CHECK "YOUR WRAPPED" DROP &gt;
-              </button>
-            </div>
-          </div>
         </section>
 
         {/* ========================================================================= */}
@@ -934,10 +889,6 @@ class Solution:
                   <li className="flex items-center gap-2">
                     <span className="text-emerald-500 font-bold">✓</span>
                     <span>Public Dev Profile & Flex Card Generation</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-emerald-500 font-bold">✓</span>
-                    <span>Access to 2025 "Your Wrapped" Drop Dossier</span>
                   </li>
                 </ul>
               </div>
