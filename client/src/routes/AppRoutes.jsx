@@ -18,6 +18,8 @@ import { StickyNotesContext, StickyNotesContextProvider } from "../config/Sticky
 import { VisionBoardContextProvider } from "../config/VisionBoardContext"
 
 const Learn = lazy(() => import("../features/learn/ui/pages/Learn"));
+const TermsPage = lazy(() => import("../features/legal/ui/pages/TermsPage"));
+const PrivacyPage = lazy(() => import("../features/legal/ui/pages/PrivacyPage"));
 
 const router = createBrowserRouter([
     {
@@ -27,6 +29,22 @@ const router = createBrowserRouter([
     {
         path: '/landing',
         element: <LandingPage />
+    },
+    {
+        path: '/tac',
+        element: (
+            <Suspense fallback={<p role="status" className="p-8">Loading terms…</p>}>
+                <TermsPage />
+            </Suspense>
+        ),
+    },
+    {
+        path: '/privacy',
+        element: (
+            <Suspense fallback={<p role="status" className="p-8">Loading privacy policy…</p>}>
+                <PrivacyPage />
+            </Suspense>
+        ),
     },
     {
         path: '/login',

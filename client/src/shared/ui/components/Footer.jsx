@@ -1,4 +1,5 @@
 import React, { memo } from 'react';
+import { Link } from 'react-router';
 
 const Footer = () => {
   return (
@@ -11,8 +12,16 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="mt-space-md text-center font-label-sm text-label-sm uppercase text-on-surface-variant tracking-widest">
-        ARC // DSA SCRAPBOOK &amp; VIBE ENGINE © 2026
+      <div className="mt-space-md flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center font-label-sm text-label-sm uppercase text-on-surface-variant tracking-widest">
+        <span>ARC // DSA SCRAPBOOK &amp; VIBE ENGINE © 2026</span>
+        <span aria-hidden="true">·</span>
+        <Link to="/tac" className="hover:text-on-surface underline underline-offset-4 transition-colors">
+          Terms &amp; Conditions
+        </Link>
+        <span aria-hidden="true">·</span>
+        <Link to="/privacy" className="hover:text-on-surface underline underline-offset-4 transition-colors">
+          Privacy Policy
+        </Link>
       </div>
     </footer>
   );
