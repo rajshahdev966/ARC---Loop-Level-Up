@@ -1,0 +1,476 @@
+@scope (.arc-learn) {
+  main:has(.focus-study) {
+    max-width: 1920px;
+    padding: 12px 18px 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 440px);
+    grid-template-rows: auto 1fr;
+    column-gap: 20px;
+    align-items: start;
+  }
+  .focus-study {
+    display: contents;
+  }
+  .focus-study .right {
+    grid-area: 1 / 2 / 3 / 3;
+    gap: 16px;
+  }
+  .focus-study .left {
+    grid-area: 2 / 1;
+    gap: 14px;
+    top: calc(var(--learn-nav-top) + 12px);
+  }
+  .focus-study .stage {
+    height: clamp(330px, calc(100dvh - var(--learn-nav-top) - 262px), 880px);
+    border-radius: 12px;
+    background-image: none;
+  }
+  .focus-study .stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(
+        26.565deg,
+        transparent 49%,
+        currentColor 50%,
+        transparent 51%
+      ),
+      linear-gradient(
+        -26.565deg,
+        transparent 49%,
+        currentColor 50%,
+        transparent 51%
+      );
+    background-size: 76px 38px;
+    color: var(--color-on-surface);
+    opacity: 0.21;
+    mask-image: radial-gradient(ellipse at center, black 12%, transparent 78%);
+  }
+  .focus-study .viewer {
+    inset: 20px 10px 8px;
+  }
+  .focus-study .tools {
+    gap: 7px;
+    top: 9px;
+    right: 10px;
+  }
+  .focus-study .big .stage {
+    height: auto;
+    min-height: 0;
+  }
+  .focus-study .big {
+    z-index: 90;
+  }
+  .focus-study .big .step-actions {
+    border-radius: 0 0 10px 10px;
+  }
+  .focus-study .explanation,
+  .focus-study .details {
+    padding: 16px 17px;
+    border-radius: 11px;
+  }
+  .step-panel {
+    border-radius: 11px;
+    overflow: clip;
+    min-width: 0;
+  }
+  .focus-study .explanation {
+    padding-bottom: 0;
+  }
+  .step-pages {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step-page {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  .step-page[data-position="before"] {
+    transform: translateX(-30px);
+  }
+  .step-page[data-position="current"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .focus-study .stamp {
+    order: 1;
+    font-size: 10px;
+  }
+  .focus-study .mono {
+    font-size: 11px;
+  }
+  .focus-study h2 {
+    font-size: clamp(20px, 1.35vw, 24px);
+    margin: 12px 0 8px;
+    line-height: 1.17;
+  }
+  .focus-study p {
+    font-size: 15px;
+    line-height: 1.45;
+    margin-top: 8px;
+  }
+  .focus-study .tip {
+    padding: 11px 12px 11px 15px;
+    font-size: 14px;
+    line-height: 1.38;
+    margin-top: 13px;
+  }
+  .focus-study .tip strong {
+    font-size: 11px;
+  }
+  .step-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px 15px;
+    background: var(--color-surface-container-lowest);
+  }
+  .step-actions .key {
+    padding: 9px;
+    min-height: 42px;
+    font-size: 12px;
+    gap: 5px;
+    justify-content: center;
+  }
+  .step-actions .primary {
+    flex: 1;
+    justify-content: space-between;
+    font: 700 14px/1.2 var(--font-body);
+    text-transform: none;
+    letter-spacing: 0;
+    text-align: left;
+  }
+  .focus-study .algorithm {
+    padding: 0;
+    overflow: hidden;
+  }
+  .algorithm summary {
+    padding: 10px 15px;
+  }
+  .algorithm summary svg,
+  .focus-study h3 svg {
+    color: var(--color-secondary);
+  }
+  .algorithm .code {
+    color: #e4e1e9;
+    background: var(--ink);
+    border: 0;
+    padding: 4px 12px;
+    font: 500 12px/1.4 var(--font-mono);
+    border-left: 4px solid transparent;
+  }
+  .algorithm .code:first-of-type {
+    padding-top: 10px;
+  }
+  .algorithm .code:last-child {
+    padding-bottom: 10px;
+  }
+  .algorithm .code.selected {
+    background: #40192f;
+    border-left-color: var(--pink);
+    color: white;
+    font-weight: 700;
+  }
+  .algorithm .code span {
+    min-width: 2ch;
+    color: #ddd9e0;
+  }
+  .algorithm code {
+    font: inherit;
+    white-space: pre-wrap;
+    min-width: 0;
+  }
+  .focus-study .fact {
+    font: 500 14px/1.35 var(--font-body);
+    border: 0;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 6px;
+    border-radius: 5px;
+  }
+  .focus-study .fact b {
+    font-weight: 600;
+  }
+  .focus-study .fact.selected {
+    background: var(--color-secondary-fixed);
+  }
+  .focus-study .fact span {
+    max-width: 100%;
+    font: 600 12px var(--font-mono);
+    min-width: 0;
+  }
+  .focus-study .fact em {
+    border: 0;
+    border-radius: 4px;
+    padding: 3px 6px;
+    background: var(--color-surface-container);
+    color: var(--color-on-surface);
+  }
+  .focus-study .fact .best,
+  .focus-study .fact.selected em {
+    background: var(--pink);
+    color: var(--ink);
+  }
+  .focus-study .details p {
+    font-size: 13px;
+  }
+  .timeline {
+    padding: 12px 13px 9px;
+    overflow: hidden;
+  }
+  .rail-caption,
+  .rail-window,
+  .rail,
+  .rail button {
+    display: flex;
+    align-items: center;
+  }
+  .rail-caption {
+    font: 600 11px var(--font-mono);
+    gap: 10px;
+  }
+  .rail-caption strong {
+    margin-right: auto;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .rail-window {
+    gap: 6px;
+  }
+  .rail-window > button {
+    display: none;
+  }
+  .rail {
+    min-width: 0;
+    position: relative;
+    flex: 1;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity;
+    align-items: stretch;
+  }
+  .rail button {
+    flex: 1 0 95px;
+    min-width: 0;
+    flex-direction: column;
+    position: relative;
+    gap: 6px;
+    padding: 9px 3px 3px;
+    scroll-snap-align: center;
+  }
+  .rail button:focus-visible {
+    outline-offset: -3px;
+  }
+  .rail button:before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    height: 2px;
+    background: var(--color-surface-container-highest);
+    inset-inline: 0;
+  }
+  .rail button:first-child:before {
+    left: 50%;
+  }
+  .rail button:last-child:before {
+    right: 50%;
+  }
+  .rail .past:before {
+    background: var(--cyan);
+  }
+  .rail button span {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    border: 1.5px solid;
+    border-radius: 50%;
+    position: relative;
+    background: var(--color-surface-container-lowest);
+    font: 700 12px var(--font-mono);
+    transition:
+      background 0.25s,
+      transform 0.25s;
+  }
+  .rail .past span {
+    background: var(--cyan);
+    color: var(--ink);
+  }
+  .rail button[aria-current] span {
+    background: var(--color-primary-container);
+    color: var(--ink);
+    box-shadow: 2px 2px currentColor;
+    transform: scale(1.08);
+  }
+  .rail small {
+    font-size: 12px;
+    line-height: 1.24;
+    overflow-wrap: anywhere;
+  }
+  .rail button[aria-current] small {
+    font-weight: 700;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .step-page {
+      transition: opacity 150ms ease-in, transform 150ms ease-in, visibility 0s 150ms;
+    }
+    .step-page[data-position="current"] {
+      transition: opacity 320ms 110ms cubic-bezier(.2,.7,.2,1),
+        transform 320ms 110ms cubic-bezier(.2,.7,.2,1), visibility 0s;
+    }
+    .step-panel .stamp {
+      animation: learn-enter 250ms ease-out;
+    }
+    .focus-study .code {
+      transition:
+        color 0.25s,
+        background-color 0.25s,
+        border-color 0.25s;
+    }
+    .focus-study .rail button[aria-current] span {
+      animation: learn-enter 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+  .rail button:hover span {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  @media (max-width: 1100px) {
+    main:has(.focus-study) {
+      grid-template-columns: minmax(0, 1fr) 330px;
+      grid-template-rows: auto auto 1fr;
+      padding-inline: 14px;
+      gap: 0 16px;
+    }
+    .mobile-curriculum-bar {
+      grid-column: 1/-1;
+    }
+    .focus-study .left {
+      grid-row: 3;
+    }
+    .focus-study .right {
+      grid-row: 2/4;
+    }
+    .focus-study .stage {
+      height: clamp(300px, calc(100dvh - var(--learn-nav-top) - 320px), 760px);
+    }
+  }
+  @media (max-width: 899px) {
+    main:has(.focus-study) {
+      display: block;
+      padding: 10px 12px calc(82px + env(safe-area-inset-bottom));
+    }
+    .focus-study {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      isolation: isolate;
+    }
+    .focus-study:has(.big) {
+      isolation: auto;
+    }
+    .focus-study .left,
+    .focus-study .right {
+      display: contents;
+    }
+    .focus-study .deck:not(.big) {
+      order: 1;
+      position: sticky;
+      top: var(--learn-nav-top);
+      z-index: 2;
+      width: calc(100% + 24px);
+      margin-inline: -12px;
+      border-inline: 0;
+      border-radius: 0;
+      box-shadow: 0 3px var(--color-on-surface);
+    }
+    .focus-study .deck:not(.big):before {
+      display: none;
+    }
+    .focus-study .stage {
+      height: clamp(236px, 43dvh, 480px);
+      border-radius: 0;
+    }
+    .focus-study .viewer {
+      inset: 38px 2px 4px;
+    }
+    .focus-study .step-panel {
+      order: 2;
+    }
+    .focus-study .step-panel > .step-actions {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 3;
+      padding: 9px max(12px, env(safe-area-inset-right))
+        calc(12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      border-top: 2px solid var(--color-on-surface);
+    }
+    .step-actions .primary {
+      min-width: 0;
+    }
+    .step-actions .primary span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .timeline {
+      width: 100%;
+      order: 4;
+      padding: 10px;
+    }
+    .focus-study .algorithm {
+      order: 5;
+    }
+    .focus-study .details:not(.algorithm) {
+      order: 6;
+    }
+    .focus-study .insight {
+      order: 7;
+    }
+    .shortcuts {
+      display: none;
+    }
+    .rail-window > button {
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 36px;
+      border: 1.5px solid;
+      border-radius: 6px;
+    }
+    .rail button {
+      flex-basis: calc(100% / 3);
+    }
+    .focus-study .tools {
+      top: 5px;
+      right: 7px;
+    }
+    .focus-study .tools .icon {
+      height: 31px;
+      width: 33px;
+    }
+    .focus-study .explanation {
+      padding: 14px;
+    }
+    .focus-study .key {
+      padding: 7px;
+    }
+  }
+  @media (max-width: 379px) {
+    .rail button {
+      flex-basis: 50%;
+    }
+  }
+  @media (max-height: 599px) {
+    .focus-study .deck:not(.big),
+    .focus-study .left {
+      position: static;
+    }
+  }
+}

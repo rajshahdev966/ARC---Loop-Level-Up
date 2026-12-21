@@ -38,6 +38,9 @@ const useNavbar = () => {
     { id: "landing", label: "Home", path: "/" },
     { id: "vision-board", label: "Vision Board", path: "/main" },
     { id: "sticky-wall", label: "Sticky Wall", path: "/main/sticky" },
+    ...(isAuthenticated && isProfileComplete
+      ? [{ id: "learn", label: "Learn", path: "/main/learn" }]
+      : []),
     { id: "your-wrapped", label: "Your Wrapped", path: "/main/wrapped" },
   ];
 

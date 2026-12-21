@@ -3,6 +3,7 @@ import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.routes.js";
 import arcRouter from "./routes/arc.routes.js";
 import notesRouter from "./routes/notes.routes.js";
+import learnRouter from "./routes/learn.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
 import passport from "./config/passport.js"
 
@@ -19,6 +20,7 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/auth", authRouter);
 app.use("/api/arcs", arcRouter);
 app.use("/api/notes", notesRouter);
+app.use("/api/learn", learnRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

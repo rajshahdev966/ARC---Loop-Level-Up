@@ -49,7 +49,7 @@ const Navbar = React.memo(({ isDark: propIsDark, onToggleTheme: propOnToggleThem
           <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-2">
             {NAV_ITEMS.map((item) => (
               <NavLink
-                end
+                end={item.id !== "learn"}
                 key={item.id}
                 to={item.path}
                 className={({ isActive }) =>
@@ -163,7 +163,7 @@ const Navbar = React.memo(({ isDark: propIsDark, onToggleTheme: propOnToggleThem
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
             {NAV_ITEMS.map((item) => (
               <NavLink
-                end
+                end={item.id !== "learn"}
                 key={item.id}
                 to={item.path}
                 onClick={() => setMobileMenuOpen(false)}

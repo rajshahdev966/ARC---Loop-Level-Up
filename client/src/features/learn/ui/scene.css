@@ -1,0 +1,239 @@
+@scope (.arc-learn) {
+  .viewer {
+    position: absolute;
+    inset: 28px 12px 10px;
+    display: grid;
+    place-items: center;
+  }
+  .viewer svg.scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    --line: var(--ink);
+    --focus: var(--pink);
+    --sheet: #fff;
+    --blue: var(--cyan);
+    --lime: var(--color-primary-container);
+    --iso-top: white;
+    --obj-ink: var(--line);
+    --coral: var(--focus);
+    --coral-deep: #ad0053;
+  }
+  .scene text {
+    font-family: var(--font-body);
+    font-weight: 700;
+    fill: var(--line);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .scene path {
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .scene :is(.f-top, .block__top, .ops__frame, .runner--quiet circle) {
+    fill: white;
+  }
+  .scene :is(.f-ink, .node__socket, .ptr__head, .tag__dot) {
+    fill: var(--line);
+  }
+  .scene :is(.p-coral, .block__face, .f-blush-soft, .cell) {
+    fill: #c7f8ff;
+  }
+  .scene :is(.f-blush, .block__side, .node__cell, .ops__head) {
+    fill: var(--blue);
+  }
+  .scene
+    :is(
+      .s-ink,
+      .s-dash path,
+      .s-lead,
+      .s-arrow,
+      .block__rim,
+      .ops__outline,
+      .ops__icon,
+      .window__rim,
+      .branch path,
+      .ptr__line,
+      .block__shadow
+    ) {
+    stroke: var(--line);
+    stroke-width: 1.9;
+    fill: none;
+  }
+  .scene .f-ink.s-ink {
+    fill: var(--line);
+  }
+  .scene .block__shadow {
+    stroke-width: 5;
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  .scene .is-lifted .block__shadow {
+    opacity: 1;
+  }
+  .scene .shadow {
+    filter: none;
+    opacity: 0.13;
+  }
+  .scene .s-arrow {
+    stroke-width: 4;
+  }
+  .scene :is(.s-dash path, .s-stitch, .s-lead--dash) {
+    stroke-dasharray: 5 4;
+  }
+  .scene .t-value {
+    font-size: 26px;
+  }
+  .scene .t-value--m {
+    font-size: 21px;
+  }
+  .scene .t-value--s {
+    font-size: 17px;
+  }
+  .scene :is(.t-index, .t-tray, .t-plate) {
+    fill: white;
+    font-size: 12px;
+  }
+  .scene .t-plate {
+    font-size: 14px;
+  }
+  .scene .t-node,
+  .scene .t-word {
+    font-size: 14px;
+  }
+  .scene .t-index.is-read {
+    fill: var(--lime);
+  }
+  .scene .t-tag {
+    font-size: 12px;
+  }
+  .scene .tag__box {
+    fill: var(--focus);
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+  .scene .tag--quiet .tag__box {
+    fill: white;
+  }
+  .scene .tag--coral .tag__box {
+    fill: var(--lime);
+  }
+  .scene :is(.ops__title, .ops__row text) {
+    text-anchor: start;
+    font-size: 13px;
+  }
+  .scene .ops__row rect {
+    fill: white;
+  }
+  .scene .ops__row.is-active rect {
+    fill: var(--lime);
+    animation: learn-press 0.34s ease-out;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .scene .is-out {
+    opacity: 0.45;
+  }
+  .scene .is-out :is(.block__top, .block__face, .block__side) {
+    fill: #ddd;
+  }
+  .scene .is-active .block__top,
+  .scene .is-covered .block__top {
+    fill: #ffe500;
+  }
+  .scene .is-found .block__top {
+    fill: var(--lime);
+  }
+  .scene .is-hot .ptr__line,
+  .scene .is-walked .ptr__line,
+  .scene .is-fresh .ptr__line,
+  .scene .window__rim {
+    stroke: #d60062;
+    stroke-width: 3;
+  }
+  .scene :is(.is-walked, .is-fresh) .ptr__line {
+    stroke-dasharray: 7 4.5;
+    animation: learn-flow 0.65s linear infinite;
+  }
+  .scene :is(.runner circle, .bead) {
+    fill: var(--focus);
+    stroke: var(--line);
+    stroke-width: 1.6;
+  }
+  .scene .bead.is-leaving {
+    opacity: 0 !important;
+  }
+  .scene .spot,
+  .scene .bead-pop {
+    fill: #ff2a8520;
+    stroke: var(--focus);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: learn-spot 1.4s ease-out forwards;
+  }
+  .scene .bead-pop {
+    animation: learn-burst 0.5s ease-out forwards;
+  }
+  .scene :is(path, text, rect, circle) {
+    transition:
+      fill 0.4s,
+      stroke 0.35s,
+      stroke-width 0.35s,
+      opacity 0.35s;
+  }
+  @keyframes learn-flow {
+    to {
+      stroke-dashoffset: -11.5px;
+    }
+  }
+  @keyframes learn-press {
+    from {
+      transform: scale(0.94);
+    }
+  }
+  @keyframes learn-spot {
+    0% {
+      opacity: 0;
+      transform: scale(0.78);
+    }
+    18% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.38);
+    }
+  }
+  @keyframes learn-burst {
+    from {
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.2);
+    }
+  }
+
+  :scope:where(.dark *)
+    .scene
+    :is(.ptr__line, .branch path, .s-lead, .s-arrow, .s-dash path) {
+    stroke: var(--color-on-surface);
+  }
+  :scope:where(.dark *) .scene :is(.is-hot, .is-walked, .is-fresh) .ptr__line {
+    stroke: #ff70ab;
+  }
+  :scope:where(.dark *) .scene .ptr__head {
+    fill: var(--color-on-surface);
+  }
+  :scope:where(.dark *) .scene .f-top {
+    fill: #aaaab8;
+  }
+  :scope:where(.dark *) .scene .tag--quiet .tag__box {
+    fill: var(--color-on-surface);
+  }
+  :scope:where(.dark *) .scene .is-out {
+    opacity: 0.65;
+  }
+}
