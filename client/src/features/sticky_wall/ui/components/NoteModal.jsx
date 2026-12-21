@@ -17,7 +17,7 @@ import TricolourDisplayButtons from "../../../../shared/ui/components/TricolourD
 import { StickyNotesContext } from "../../../../config/StickyNoteContext";
 
 const NoteModal = ({}) => {
-  const { setShowModal } = useContext(StickyNotesContext);
+  const { closeModal } = useContext(StickyNotesContext);
   const {
     register,
     handleSubmit,
@@ -26,12 +26,13 @@ const NoteModal = ({}) => {
     selectedBg,
     selectedLanguage,
     noteSubmit,
+    isSaving,
   } = useNoteModal();
 
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-8 bg-black/60 backdrop-blur-md backdrop-saturate-150 overflow-y-auto animate-in fade-in duration-200"
-      onClick={() => setShowModal(false)}
+      onClick={closeModal}
     >
       <div
         className="relative w-full max-w-3xl bg-surface-container-lowest border-2 border-on-surface shadow-[8px_8px_0px_#111116] my-auto transition-transform duration-200 text-on-surface"
@@ -66,7 +67,7 @@ const NoteModal = ({}) => {
 
           <button
             type="button"
-            onClick={() => setShowModal(false)}
+            onClick={closeModal}
             className="shrink-0 w-8 h-8 flex items-center justify-center border-2 border-on-surface bg-surface-container-lowest hover:bg-error-container hover:text-on-error-container text-on-surface shadow-[3px_3px_0px_#111116] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
             aria-label="Close modal"
           >
@@ -270,17 +271,19 @@ const NoteModal = ({}) => {
           <div className="border-t-2 border-on-surface bg-surface-container-low p-4 sm:p-5 flex items-center justify-end gap-3">
             <button
               type="button"
-              onClick={() => setShowModal(false)}
-              className="px-4 py-2 bg-surface-container-lowest border-2 border-on-surface hover:bg-error-container hover:text-on-error-container font-code-md text-xs font-bold uppercase text-on-surface shadow-[2px_2px_0px_#111116] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
+              onClick={closeModal}
+              disabled={isSaving}
+              className="px-4 py-2 bg-surface-container-lowest border-2 border-on-surface hover:bg-error-container hover:text-on-error-container font-code-md text-xs font-bold uppercase text-on-surface shadow-[2px_2px_0px_#111116] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
 
             <button
               type="submit"
-              className="px-6 py-2.5 bg-primary-container text-on-primary-fixed border-2 border-on-surface font-code-md text-sm font-extrabold uppercase shadow-[4px_4px_0px_#111116] hover:brightness-105 active:translate-x-[2px] active:translate-y-[2px] transition-all cursor-pointer flex items-center gap-1.5"
+              disabled={isSaving}
+              className="px-6 py-2.5 bg-primary-container text-on-primary-fixed border-2 border-on-surface font-code-md text-sm font-extrabold uppercase shadow-[4px_4px_0px_#111116] hover:brightness-105 active:translate-x-[2px] active:translate-y-[2px] transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              <span>Slap Onto Wall</span>
+              <span>{isSaving ? "Pinning..." : "Slap Onto Wall"}</span>
               <RiPushpinFill className="w-4 h-4" />
             </button>
           </div>

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 
 const useNavbar = () => {
-  const { handle, archetype } = useSelector((store) => store.auth || {});
+  const { handle, archetype, isAuthenticated, isProfileComplete } = useSelector((store) => store.auth || {});
 
   // Initialize theme from localStorage or DOM
   const [isDark, setIsDark] = useState(() => {
@@ -45,6 +45,8 @@ const useNavbar = () => {
     NAV_ITEMS,
     handle,
     archetype,
+    isAuthenticated,
+    isProfileComplete,
     isDark,
     toggleTheme,
   };

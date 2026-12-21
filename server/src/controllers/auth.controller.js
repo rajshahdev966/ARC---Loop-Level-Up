@@ -5,6 +5,7 @@ import asyncHandler from "../utils/asyncHandler.js";
 import { ENV } from "../config/env.js";
 import {
   clearUserRefreshToken,
+  completeUserProfile,
   createUser,
   findUserByEmail,
   findUserByHandle,
@@ -21,12 +22,8 @@ import {
   generateAccessToken,
   generateRefreshToken,
   hashToken,
-  parseCookies,
   verifyRefreshToken,
 } from "../utils/token.utils.js";
-
-const ACCESS_COOKIE_MAX_AGE = 15 * 60 * 1000;
-const REFRESH_COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 
 const cookieBaseOptions = () => ({
   httpOnly: true,
@@ -37,12 +34,13 @@ const cookieBaseOptions = () => ({
 
 const serializeUser = (user) => ({
   id: String(user._id),
-  handle: user.handle,
+  handle: user.handle || null,
   email: user.email,
   archetype: user.archetype,
+  isProfileComplete: Boolean(user.isProfileComplete),
 });
 
-const issueAndPersistTokens = async (res, userId, { persistCookie = true } = {}) => {
+export const issueAndPersistTokens = async (res, userId) => {
   const accessToken = generateAccessToken(userId);
   const refreshToken = generateRefreshToken(userId);
   const refreshTokenHash = hashToken(refreshToken);
@@ -50,23 +48,10 @@ const issueAndPersistTokens = async (res, userId, { persistCookie = true } = {})
   await updateUserRefreshToken(userId, refreshTokenHash);
   setRefreshTokenCache(userId, refreshTokenHash);
 
-  const base = cookieBaseOptions();
-  res.cookie("arc_access_token", accessToken, {
-    ...base,
-    maxAge: ACCESS_COOKIE_MAX_AGE,
-  });
+  // Store refresh token strictly as an httpOnly session cookie (access token is returned in JSON only)
+  res.cookie("arc_refresh_token", refreshToken, cookieBaseOptions());
 
-  if (persistCookie) {
-    res.cookie("arc_refresh_token", refreshToken, {
-      ...base,
-      maxAge: REFRESH_COOKIE_MAX_AGE,
-    });
-  } else {
-    // Session cookie (cleared when browser closes)
-    res.cookie("arc_refresh_token", refreshToken, base);
-  }
-
-  return { accessToken, refreshToken };
+  return { accessToken };
 };
 
 export const register = asyncHandler(async (req, res) => {
@@ -98,9 +83,7 @@ export const register = asyncHandler(async (req, res) => {
   const passwordHash = await bcrypt.hash(password, 10);
   const user = await createUser({ handle, email, archetype, passwordHash });
 
-  const { accessToken } = await issueAndPersistTokens(res, user._id, {
-    persistCookie: true,
-  });
+  const { accessToken } = await issueAndPersistTokens(res, user._id);
 
   return res.status(201).json(
     new ApiResponse(
@@ -112,15 +95,24 @@ export const register = asyncHandler(async (req, res) => {
 });
 
 export const login = asyncHandler(async (req, res) => {
-  const { mode, identifier, password, remember } = req.validatedBody;
+  const { mode, identifier, password } = req.validatedBody;
 
-  const user = await findUserByIdentifier({ mode, identifier });
+  const user = await findUserByIdentifier({ mode, identifier, includePassword: true });
   if (!user) {
     throw new ApiError(
       401,
       "Invalid credentials.",
       [{ field: "identifier", message: "No account matches that handle or email." }],
       "INVALID_CREDENTIALS",
+    );
+  }
+
+  if (!user.passwordHash) {
+    throw new ApiError(
+      400,
+      "This account uses Google Sign-In. Please continue with Google.",
+      [{ field: "identifier", message: "Use Google Sign-In for this account." }],
+      "GOOGLE_ACCOUNT_ONLY",
     );
   }
 
@@ -134,9 +126,7 @@ export const login = asyncHandler(async (req, res) => {
     );
   }
 
-  const { accessToken } = await issueAndPersistTokens(res, user._id, {
-    persistCookie: remember,
-  });
+  const { accessToken } = await issueAndPersistTokens(res, user._id);
 
   return res.status(200).json(
     new ApiResponse(
@@ -148,8 +138,7 @@ export const login = asyncHandler(async (req, res) => {
 });
 
 export const refresh = asyncHandler(async (req, res) => {
-  const cookies = parseCookies(req.headers.cookie);
-  const rawRefreshToken = cookies.arc_refresh_token || req.body?.refreshToken;
+  const rawRefreshToken = req.cookies?.arc_refresh_token;
 
   if (!rawRefreshToken) {
     throw new ApiError(401, "Refresh token missing.", [], "REFRESH_TOKEN_MISSING");
@@ -189,9 +178,7 @@ export const refresh = asyncHandler(async (req, res) => {
     setRefreshTokenCache(userId, user.refreshToken);
   }
 
-  const { accessToken } = await issueAndPersistTokens(res, user._id, {
-    persistCookie: true,
-  });
+  const { accessToken } = await issueAndPersistTokens(res, user._id);
 
   return res.status(200).json(
     new ApiResponse(
@@ -203,8 +190,7 @@ export const refresh = asyncHandler(async (req, res) => {
 });
 
 export const logout = asyncHandler(async (req, res) => {
-  const cookies = parseCookies(req.headers.cookie);
-  const rawRefreshToken = cookies.arc_refresh_token || req.body?.refreshToken;
+  const rawRefreshToken = req.cookies?.arc_refresh_token;
 
   if (rawRefreshToken) {
     try {
@@ -223,9 +209,7 @@ export const logout = asyncHandler(async (req, res) => {
     deleteRefreshTokenCache(req.userId);
   }
 
-  const base = cookieBaseOptions();
-  res.clearCookie("arc_access_token", base);
-  res.clearCookie("arc_refresh_token", base);
+  res.clearCookie("arc_refresh_token", cookieBaseOptions());
 
   return res.status(200).json(new ApiResponse(200, null, "Logged out successfully."));
 });
@@ -238,5 +222,36 @@ export const getCurrentUser = asyncHandler(async (req, res) => {
 
   return res.status(200).json(
     new ApiResponse(200, { user: serializeUser(user) }, "Session active."),
+  );
+});
+
+export const completeProfile = asyncHandler(async (req, res) => {
+  const { handle, archetype } = req.validatedBody;
+
+  const existingHandle = await findUserByHandle(handle);
+  if (existingHandle && String(existingHandle._id) !== String(req.userId)) {
+    throw new ApiError(
+      409,
+      "Dev handle is already claimed.",
+      [{ field: "handle", message: "Dev handle is already claimed." }],
+      "DUPLICATE_HANDLE",
+    );
+  }
+
+  const updatedUser = await completeUserProfile(req.userId, {
+    handle,
+    archetype,
+  });
+
+  if (!updatedUser) {
+    throw new ApiError(404, "User not found.", [], "USER_NOT_FOUND");
+  }
+
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      { user: serializeUser(updatedUser) },
+      "Profile completed successfully.",
+    ),
   );
 });

@@ -8,7 +8,7 @@ import statusFilters from "../../../../shared/constants/statusFilters";
 const FilterBoard = () => {
 
   const {
-    allProblems,
+    pagination,
     activeStatus,
     setActiveStatus,
     activeTopic,
@@ -86,7 +86,7 @@ const FilterBoard = () => {
                 </h2>
 
                 <span className="px-space-xs py-0.5 bg-surface-container-highest border border-on-surface font-mono text-[10px] uppercase font-bold text-on-surface -rotate-1 shadow-[1px_1px_0px_var(--color-on-surface)]">
-                  [{allProblems?.length || 0} LOGS]
+                  [{pagination?.totalAll ?? 0} LOGS]
                 </span>
               </div>
 

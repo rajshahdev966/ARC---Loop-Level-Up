@@ -2,7 +2,6 @@ import { useContext, useEffect, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { VisionBoardContext } from "../../../config/VisionBoardContext";
 import tapeColors from "../../../shared/constants/tapeColors";
-import { nanoid } from "nanoid";
 
 const useArcModal = () => {
   const createApproach = (idx = 1) => {
@@ -22,12 +21,11 @@ const useArcModal = () => {
   };
 
   const {
-    allProblems,
-    setAllProblems,
     selectedArc,
-    setSelectedArc,
     isArcModalOpen,
     handleCloseArcModal,
+    saveArc,
+    isSaving,
   } = useContext(VisionBoardContext);
 
   const [activeApproachIdx, setActiveApproachIdx] = useState(0);
@@ -142,43 +140,30 @@ const useArcModal = () => {
   // --------------------------------------------------
   // FORM SUBMIT
   // --------------------------------------------------
-  const onFormSubmit = (data) => {
+  const onFormSubmit = async (data) => {
+    if (isSaving) return;
+
     const payload = {
       status: data.status,
-      statusBadge:
-        data.status === "FINAL"
-          ? "FINAL FORM ✅"
-          : data.status === "MID"
-            ? "MID-ARC ⚡"
-            : "VILLAIN ERA 💀",
-      statusBadgeStyle:
-        data.status === "FINAL"
-          ? "bg-primary-container text-on-primary-fixed"
-          : data.status === "MID"
-            ? "bg-secondary-container text-on-secondary-container font-black"
-            : "bg-inverse-surface text-inverse-on-surface",
       title: data.title,
-      tags: data.tags,
+      tags: Array.isArray(data.tags) ? data.tags : [],
       quote: data.description,
-      approachArr: data.approachArr,
+      approachArr: data.approachArr.map(({ tabName, name, language, code }) => ({
+        tabName,
+        name,
+        language,
+        code: code || "",
+      })),
       tapeColor: data.tapeColor,
-      tapeText: data.tapeText,
+      tapeText: data.tapeText || "",
     };
-    let newProblemsArr;
-    if (selectedArc) {
-      console.log("I was runned from edit");
-      newProblemsArr = allProblems.map((arc) =>
-        arc.id === selectedArc.id ? { ...payload, id: selectedArc.id } : arc,
-      );
-      console.log("New Problem", newProblemsArr);
-    } else {
-      newProblemsArr = [...allProblems, { ...payload, id: nanoid() }];
-    }
-    console.log(newProblemsArr);
 
-    setAllProblems(newProblemsArr);
-    localStorage.setItem("allProblems", JSON.stringify(newProblemsArr));
-    handleCloseArcModal();
+    try {
+      await saveArc(payload, selectedArc?.id || null);
+      handleCloseArcModal();
+    } catch {
+      // Toast handled in saveArc
+    }
   };
 
 

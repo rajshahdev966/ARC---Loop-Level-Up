@@ -142,3 +142,45 @@ export const validateLogin = (req, _res, next) => {
   };
   return next();
 };
+
+export const validateCompleteProfile = (req, _res, next) => {
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const errors = [];
+
+  const rawHandle = typeof body.handle === "string" ? body.handle.trim() : "";
+  const normalizedHandle = rawHandle
+    ? rawHandle.startsWith("@")
+      ? rawHandle
+      : `@${rawHandle}`
+    : "";
+
+  if (!normalizedHandle || normalizedHandle.length < 3 || normalizedHandle.length > 30) {
+    errors.push({
+      field: "handle",
+      message: "Handle must be between 3 and 30 characters (including @).",
+    });
+  } else if (!HANDLE_REGEX.test(normalizedHandle)) {
+    errors.push({
+      field: "handle",
+      message: "Handle may only contain letters, numbers, and underscores after @.",
+    });
+  }
+
+  const archetype = typeof body.archetype === "string" ? body.archetype.trim() : "";
+  if (!archetype || !ALLOWED_ARCHETYPES.has(archetype)) {
+    errors.push({
+      field: "archetype",
+      message: "Select a valid Dev Archetype badge.",
+    });
+  }
+
+  if (errors.length > 0) {
+    return next(new ApiError(400, errors[0].message, errors, "VALIDATION_ERROR"));
+  }
+
+  req.validatedBody = {
+    handle: normalizedHandle,
+    archetype,
+  };
+  return next();
+};

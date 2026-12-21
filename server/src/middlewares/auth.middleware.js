@@ -1,12 +1,10 @@
 import ApiError from "../utils/ApiError.js";
 import asyncHandler from "../utils/asyncHandler.js";
-import { parseCookies, verifyAccessToken } from "../utils/token.utils.js";
+import { verifyAccessToken } from "../utils/token.utils.js";
 
 const requireAuth = asyncHandler(async (req, _res, next) => {
   const authHeader = req.headers.authorization || "";
-  const bearerToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
-  const cookies = parseCookies(req.headers.cookie);
-  const token = bearerToken || cookies.arc_access_token;
+  const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
 
   if (!token) {
     throw new ApiError(401, "Authentication required.", [], "AUTH_REQUIRED");

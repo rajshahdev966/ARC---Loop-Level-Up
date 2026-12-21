@@ -1,52 +1,72 @@
-import { Children, createContext, useState } from "react";
+import React, { createContext, useState } from "react";
+import useStickyWall from "../features/sticky_wall/hooks/useStickyWall";
 
 export const StickyNotesContext = createContext();
 
 export const StickyNotesContextProvider = ({ children }) => {
   const [showModal, setShowModal] = useState(false);
-  const [filterType, setFilterType] = useState("ALL");
   const [flippedCards, setFlippedCards] = useState({});
-  const [stickyNotes, setStickyNotes] = useState(
-    JSON.parse(localStorage.getItem("stickyNotes")) ?? [],
-  );
   const [noteForEdit, setNoteForEdit] = useState(null);
 
-  const onDelete = (id) => {
-    const newStickyNotes = stickyNotes.filter((note) => note.id !== id);
-    localStorage.setItem("stickyNotes", JSON.stringify(newStickyNotes));
-    setStickyNotes(newStickyNotes);
+  const {
+    notes,
+    pagination,
+    isLoading,
+    isFetching,
+    isSaving,
+    error,
+    page,
+    setPage,
+    filterType,
+    setFilterType,
+    saveNote,
+    removeNote,
+  } = useStickyWall();
+
+  const onDelete = async (id) => {
+    await removeNote(id);
   };
+
   const onEdit = (id) => {
+    const found = notes.find((note) => note.id === id) || null;
+    setNoteForEdit(found);
     setShowModal(true);
-    setNoteForEdit(stickyNotes.find((note) => note.id === id));
+  };
+
+  const closeModal = () => {
+    setShowModal(false);
+    setNoteForEdit(null);
   };
 
   const toggleFlip = (id) => {
     setFlippedCards((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const filteredNotes = stickyNotes.filter((note) => {
-    const matchesType = filterType === "ALL" || note.type === filterType;
-    return matchesType;
-  });
-
   return (
     <StickyNotesContext.Provider
       value={{
         showModal,
         setShowModal,
+        closeModal,
         filterType,
         setFilterType,
         flippedCards,
         setFlippedCards,
-        stickyNotes,
-        setStickyNotes,
+        stickyNotes: notes,
+        filteredNotes: notes,
+        pagination,
+        isLoading,
+        isFetching,
+        isSaving,
+        error,
+        page,
+        setPage,
         noteForEdit,
         setNoteForEdit,
         onDelete,
         onEdit,
+        saveNote,
         toggleFlip,
-        filteredNotes
       }}
     >
       {children}

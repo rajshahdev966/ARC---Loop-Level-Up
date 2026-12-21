@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { setAuthHeaderToken } from "../api/authApi";
 
 const authSlice = createSlice({
   name: "auth",
@@ -9,6 +10,7 @@ const authSlice = createSlice({
     archetype: null,
     accessToken: null,
     isAuthenticated: false,
+    isProfileComplete: false,
     isAuthChecking: true,
   },
   reducers: {
@@ -19,8 +21,12 @@ const authSlice = createSlice({
       state.email = user?.email || null;
       state.archetype = user?.archetype || null;
       state.accessToken = accessToken || state.accessToken || null;
-      state.isAuthenticated = Boolean(user?.handle && user?.archetype);
+      state.isAuthenticated = Boolean(user?.id || (user?.handle && user?.archetype));
+      state.isProfileComplete = Boolean(user?.isProfileComplete);
       state.isAuthChecking = false;
+      if (state.accessToken) {
+        setAuthHeaderToken(state.accessToken);
+      }
     },
     setAuthChecking: (state, action) => {
       state.isAuthChecking = Boolean(action.payload);
@@ -32,7 +38,9 @@ const authSlice = createSlice({
       state.archetype = null;
       state.accessToken = null;
       state.isAuthenticated = false;
+      state.isProfileComplete = false;
       state.isAuthChecking = false;
+      setAuthHeaderToken(null);
     },
   },
 });

@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { toast } from "react-toastify";
 import { loginUser, normalizeApiError } from "../api/authApi";
 import { setSession } from "../state/authSlice";
@@ -11,6 +11,7 @@ const HANDLE_REGEX = /^@[a-zA-Z0-9_]+$/;
 const useLogin = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [mode, setMode] = useState("handle");
   const [identifier, setIdentifier] = useState("");
@@ -19,6 +20,15 @@ const useLogin = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
+
+  useEffect(() => {
+    if (searchParams.get("error") === "google") {
+      setFormError("Google sign-in failed or was cancelled. Please try again.");
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete("error");
+      setSearchParams(nextParams, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   const handleModeChange = (nextMode) => {
     setMode(nextMode);

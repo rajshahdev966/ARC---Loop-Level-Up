@@ -2,7 +2,9 @@ import { useSelector } from "react-redux";
 import { Outlet, Navigate } from "react-router";
 
 const VisionProtected = () => {
-  const { handle, archetype, isAuthChecking } = useSelector((state) => state.auth);
+  const { isAuthenticated, isProfileComplete, isAuthChecking } = useSelector(
+    (state) => state.auth,
+  );
 
   if (isAuthChecking) {
     return (
@@ -14,8 +16,12 @@ const VisionProtected = () => {
     );
   }
 
-  if (!handle || !archetype) {
+  if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
+  }
+
+  if (!isProfileComplete) {
+    return <Navigate to="/complete-profile" replace />;
   }
 
   return <Outlet />;

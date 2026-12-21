@@ -25,14 +25,14 @@ const GHOST_PREVIEWS = [
 
 const ScrapboardEmptyState = () => {
   const {
-    allProblems,
+    pagination,
     handleOpenNewArc,
     setActiveStatus,
     setActiveTopic,
     setSearchQuery,
   } = useContext(VisionBoardContext);
 
-  const isFilteredEmpty = (allProblems?.length || 0) > 0;
+  const isFilteredEmpty = (pagination?.totalAll || 0) > 0;
 
   if (isFilteredEmpty) {
     return (

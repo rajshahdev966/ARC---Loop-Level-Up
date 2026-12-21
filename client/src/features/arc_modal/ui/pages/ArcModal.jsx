@@ -323,10 +323,18 @@ const ArcModal = ({}) => {
                   <span className="font-label-sm text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">
                     THIS ERA'S ALTER EGO
                   </span>
-                  <input
-                    {...register(`approachArr.${activeApproachIdx}.name`)}
-                    placeholder="e.g. Era 1: O(n) Two-Pointer Breakthrough"
-                    className="w-full py-1 font-headline-md text-base sm:text-lg font-bold bg-transparent border-b-2 border-on-surface focus:outline-none focus:border-secondary text-on-surface transition-colors"
+                  <Controller
+                    key={`approach-name-${activeApproachIdx}`}
+                    control={control}
+                    name={`approachArr.${activeApproachIdx}.name`}
+                    render={({ field }) => (
+                      <input
+                        {...field}
+                        value={field.value || ""}
+                        placeholder="e.g. Era 1: O(n) Two-Pointer Breakthrough"
+                        className="w-full py-1 font-headline-md text-base sm:text-lg font-bold bg-transparent border-b-2 border-on-surface focus:outline-none focus:border-secondary text-on-surface transition-colors"
+                      />
+                    )}
                   />
                 </div>
 
@@ -340,22 +348,28 @@ const ArcModal = ({}) => {
 
                     {/* Language Selector */}
                     <div className="relative">
-                      <select
-                        {...register(
-                          `approachArr.${activeApproachIdx}.language`,
-                        )}
-                        className="appearance-none bg-[#282932] border border-white/20 px-2 pr-6 py-0.5 text-[#e4e1e9] font-code-md text-[11px] outline-none cursor-pointer uppercase font-bold hover:border-white/30 transition-colors"
-                      >
-                        {dsaLanguages.map((lang) => (
-                          <option
-                            key={lang.value}
-                            value={lang.value}
-                            className="bg-[#1b1c22] text-[#e4e1e9]"
+                      <Controller
+                        key={`approach-lang-${activeApproachIdx}`}
+                        control={control}
+                        name={`approachArr.${activeApproachIdx}.language`}
+                        render={({ field }) => (
+                          <select
+                            {...field}
+                            value={field.value || "python"}
+                            className="appearance-none bg-[#282932] border border-white/20 px-2 pr-6 py-0.5 text-[#e4e1e9] font-code-md text-[11px] outline-none cursor-pointer uppercase font-bold hover:border-white/30 transition-colors"
                           >
-                            {lang.label}
-                          </option>
-                        ))}
-                      </select>
+                            {dsaLanguages.map((lang) => (
+                              <option
+                                key={lang.value}
+                                value={lang.value}
+                                className="bg-[#1b1c22] text-[#e4e1e9]"
+                              >
+                                {lang.label}
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                      />
                       <RiArrowDownSLine className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/70" />
                     </div>
                   </div>

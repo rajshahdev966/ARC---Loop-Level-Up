@@ -3,15 +3,14 @@ import mongoose from "mongoose";
 const userSchema = new mongoose.Schema({
     handle: {
         type: String,
-        required: true,
         minlength: 3,
         maxlength: 30,
         unique: true,
+        sparse: true,
         match: /^@[a-zA-Z0-9_]+$/,
     },
     archetype: {
         type: String,
-        required: true,
         enum: [
             "O(1) Whisperer",
             "LeetCode Cooker",
@@ -36,7 +35,7 @@ const userSchema = new mongoose.Schema({
     },
     passwordHash: {
         type: String,
-        required: true,
+        select: false,
     },
     createdAt: {
         type: Date,
@@ -46,6 +45,15 @@ const userSchema = new mongoose.Schema({
         type: String,
         default: null,
     },
+    googleId: {
+        type: String,
+        unique: true,
+        sparse: true,
+    },
+    isProfileComplete: {
+        type: Boolean,
+        default: false,
+    }
 })
 
 

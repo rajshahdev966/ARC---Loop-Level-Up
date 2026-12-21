@@ -4,11 +4,13 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import LandingPage from "../features/landing/ui/pages/LandingPage";
 import LoginPage from "../features/auth/ui/pages/LoginPage";
 import RegisterPage from "../features/auth/ui/pages/RegisterPage";
+import CompleteProfilePage from "../features/auth/ui/pages/CompleteProfilePage";
 import { fetchCurrentUser } from "../features/auth/api/authApi";
 import { clearAuthSession, setSession } from "../features/auth/state/authSlice";
 import VisionBoard from "../features/vission_board/ui/pages/VisionBoard"
 import AuthProtected from "./protected/AuthProtected"
 import VisionProtected from "./protected/VisionProtected"
+import ProfileCompleteProtected from "./protected/ProfileCompleteProtected"
 import StickyWall from "../features/sticky_wall/ui/pages/StickyWall"
 import YourWrapped from "../features/your_wrapped/ui/pages/YourWrapped"
 import GlowUpCarousel from "../features/glow_up/ui/pages/GlowUpCarousel"
@@ -41,6 +43,16 @@ const router = createBrowserRouter([
             {
                 path: "",
                 element: <RegisterPage />
+            }
+        ]
+    },
+    {
+        path: '/complete-profile',
+        element: <ProfileCompleteProtected />,
+        children: [
+            {
+                path: "",
+                element: <CompleteProfilePage />
             }
         ]
     },

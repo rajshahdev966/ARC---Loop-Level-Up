@@ -6,13 +6,16 @@ export const findUserByEmail = (email) =>
 export const findUserByHandle = (handle) =>
   userModel.findOne({ handle: String(handle).trim() });
 
-export const findUserByIdentifier = ({ mode, identifier }) => {
+export const findUserByIdentifier = ({ mode, identifier, includePassword = false }) => {
   const trimmed = String(identifier).trim();
-  if (mode === "email") {
-    return findUserByEmail(trimmed);
+  const query =
+    mode === "email"
+      ? findUserByEmail(trimmed)
+      : findUserByHandle(trimmed.startsWith("@") ? trimmed : `@${trimmed}`);
+  if (includePassword) {
+    query.select("+passwordHash");
   }
-  const normalizedHandle = trimmed.startsWith("@") ? trimmed : `@${trimmed}`;
-  return findUserByHandle(normalizedHandle);
+  return query;
 };
 
 export const findUserById = (userId, { includeSecrets = false } = {}) => {
@@ -29,7 +32,21 @@ export const createUser = ({ handle, email, archetype, passwordHash }) =>
     email: String(email).trim().toLowerCase(),
     archetype,
     passwordHash,
+    isProfileComplete: true,
   });
+
+export const completeUserProfile = (userId, { handle, archetype }) =>
+  userModel
+    .findByIdAndUpdate(
+      userId,
+      {
+        handle,
+        archetype,
+        isProfileComplete: true,
+      },
+      { new: true, runValidators: true },
+    )
+    .select("-passwordHash -refreshToken");
 
 export const updateUserRefreshToken = (userId, refreshTokenHash) =>
   userModel.findByIdAndUpdate(

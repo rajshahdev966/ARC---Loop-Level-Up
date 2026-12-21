@@ -10,7 +10,7 @@ import { NavLink, Link, useNavigate } from "react-router";
 import useNavbar from "../../hooks/useNavbar";
 
 const Navbar = React.memo(({ isDark: propIsDark, onToggleTheme: propOnToggleTheme, onNavigate }) => {
-  const { NAV_ITEMS, handle, archetype, isDark: hookIsDark, toggleTheme: hookToggleTheme } = useNavbar();
+  const { NAV_ITEMS, handle, archetype, isAuthenticated, isProfileComplete, isDark: hookIsDark, toggleTheme: hookToggleTheme } = useNavbar();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -94,15 +94,17 @@ const Navbar = React.memo(({ isDark: propIsDark, onToggleTheme: propOnToggleThem
               onClick={() => {
                 if (typeof onNavigate === "function") {
                   onNavigate("login");
-                } else if (!handle || !archetype) {
+                } else if (!isAuthenticated) {
                   navigate("/login");
+                } else if (!isProfileComplete) {
+                  navigate("/complete-profile");
                 } else {
                   navigate("/main");
                 }
               }}
               className="btn-brutal flex items-center gap-1.5 sm:gap-2 bg-surface-container-lowest px-2 sm:px-2.5 py-1 rounded-lg border-2 border-on-surface shadow-[3px_3px_0px_var(--color-on-surface)] cursor-pointer hover:bg-surface-container"
-              title={!handle || !archetype ? "Login to ARC" : "Open Vision Board"}
-              aria-label={!handle || !archetype ? "Login to ARC" : `Profile ${handle}, ${archetype}`}
+              title={!isAuthenticated ? "Login to ARC" : !isProfileComplete ? "Complete your profile" : "Open Vision Board"}
+              aria-label={!isAuthenticated ? "Login to ARC" : `Profile ${handle || "Setup"}, ${archetype || ""}`}
             >
               <span className="md:hidden rounded-full bg-primary flex items-center justify-center p-1 shrink-0">
                 <RiUserFill className="w-3 h-3 text-on-primary" />
