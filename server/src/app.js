@@ -5,10 +5,17 @@ import arcRouter from "./routes/arc.routes.js";
 import notesRouter from "./routes/notes.routes.js";
 import learnRouter from "./routes/learn.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
-import passport from "./config/passport.js"
+import passport from "./config/passport.js";
+import cors from "cors";
+import { ENV } from "./config/env.js";
+
 
 const app = express();
 
+app.use(cors({
+  origin: ENV.CLIENT_URL,
+  credentials: true,
+}));
 app.use(express.json({ limit: "16kb" }));
 app.use(cookieParser());
 app.use(passport.initialize());
