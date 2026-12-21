@@ -6,8 +6,8 @@ const startServer = async () => {
   validateEnv();
   await connectDB();
 
-  app.listen(ENV.PORT, () => {
-    console.log(`ARC server listening on http://localhost:${ENV.PORT}`);
+  app.listen(ENV.PORT, "0.0.0.0", () => {
+    console.log(`ARC server listening on port ${ENV.PORT}`);
   });
 };
 
