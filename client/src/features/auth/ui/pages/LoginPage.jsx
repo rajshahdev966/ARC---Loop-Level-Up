@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
-import { RiArrowRightLine, RiGoogleFill, RiTerminalBoxLine } from "@remixicon/react";
+import { RiArrowRightLine, /* RiGoogleFill, */ RiTerminalBoxLine } from "@remixicon/react";
 import useLogin from "../../hooks/useLogin";
 import AuthShell from "../components/AuthShell";
 import PasswordField from "../components/PasswordField";
@@ -137,7 +137,7 @@ const LoginPage = () => {
         </button>
       </form>
 
-      <div className="mt-4">
+      {/* <div className="mt-4">
         <div className="relative flex items-center justify-center my-3">
           <div className="w-full border-t border-dashed border-on-surface/30" />
           <span className="px-2 bg-surface-container-lowest font-mono text-[10px] font-bold uppercase text-on-surface-variant">
@@ -152,7 +152,7 @@ const LoginPage = () => {
           <RiGoogleFill className="w-4 h-4 text-secondary" />
           <span>CONTINUE WITH GOOGLE</span>
         </a>
-      </div>
+      </div> */}
 
       <div className="mt-6 pt-4 border-t border-dashed border-on-surface/30 text-center">
         <Link

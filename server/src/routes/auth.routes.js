@@ -14,9 +14,9 @@ import {
   validateLogin,
   validateRegister,
 } from "../validators/auth.validator.js";
-import passport from "../config/passport.js";
-import { ENV } from "../config/env.js";
-import { generateRefreshToken } from "../utils/token.utils.js";
+// import passport from "../config/passport.js";
+// import { ENV } from "../config/env.js";
+// import { generateRefreshToken } from "../utils/token.utils.js";
 
 const authRouter = Router();
 
@@ -81,13 +81,13 @@ authRouter.patch("/complete-profile", requireAuth, validateCompleteProfile, comp
  * @ACCESS Public
  */
 
-authRouter.get("/google",
-  passport.authenticate("google", {
-    scope: ["profile", "email"],
-    prompt: "select_account",
-    session: false
-  })
-);
+// authRouter.get("/google",
+//   passport.authenticate("google", {
+//     scope: ["profile", "email"],
+//     prompt: "select_account",
+//     session: false
+//   })
+// );
 
 
 /**
@@ -97,21 +97,21 @@ authRouter.get("/google",
  * @ACCESS Public
  */
 
-authRouter.get("/google/callback",
-  passport.authenticate("google", {
-    session: false,
-    failureRedirect: `${ENV.CLIENT_URL}/login?error=google`
-  }),
-  async (req, res) => {
-    console.log("Google OAuth callback successful. User:", req.user);
-    await issueAndPersistTokens(res, req.user._id)
-
-    if (req.user.isProfileComplete) {
-      return res.redirect(`${ENV.CLIENT_URL}/main`);
-    }
-
-    return res.redirect(`${ENV.CLIENT_URL}/complete-profile`);
-  })
+// authRouter.get("/google/callback",
+//   passport.authenticate("google", {
+//     session: false,
+//     failureRedirect: `${ENV.CLIENT_URL}/login?error=google`
+//   }),
+//   async (req, res) => {
+//     console.log("Google OAuth callback successful. User:", req.user);
+//     await issueAndPersistTokens(res, req.user._id)
+//
+//     if (req.user.isProfileComplete) {
+//       return res.redirect(`${ENV.CLIENT_URL}/main`);
+//     }
+//
+//     return res.redirect(`${ENV.CLIENT_URL}/complete-profile`);
+//   })
 
 export default authRouter;
 

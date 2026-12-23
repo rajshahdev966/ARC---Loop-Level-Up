@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
-import { RiArrowRightLine, RiBookOpenLine, RiGoogleFill } from "@remixicon/react";
+import { RiArrowRightLine, RiBookOpenLine /* , RiGoogleFill */ } from "@remixicon/react";
 import useRegister from "../../hooks/useRegister";
 import AuthShell from "../components/AuthShell";
 import ArchetypeSelector from "../components/ArchetypeSelector";
@@ -141,7 +141,7 @@ const RegisterPage = () => {
         </button>
       </form>
 
-      <div className="mt-4">
+      {/* <div className="mt-4">
         <div className="relative flex items-center justify-center my-3">
           <div className="w-full border-t border-dashed border-on-surface/30" />
           <span className="px-2 bg-surface-container-lowest font-mono text-[10px] font-bold uppercase text-on-surface-variant">
@@ -156,7 +156,7 @@ const RegisterPage = () => {
           <RiGoogleFill className="w-4 h-4 text-secondary" />
           <span>CONTINUE WITH GOOGLE</span>
         </a>
-      </div>
+      </div> */}
 
       <div className="mt-6 pt-4 border-t border-dashed border-on-surface/30 text-center">
         <Link

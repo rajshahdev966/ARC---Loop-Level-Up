@@ -21,14 +21,14 @@ const useLogin = () => {
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
-  useEffect(() => {
-    if (searchParams.get("error") === "google") {
-      setFormError("Google sign-in failed or was cancelled. Please try again.");
-      const nextParams = new URLSearchParams(searchParams);
-      nextParams.delete("error");
-      setSearchParams(nextParams, { replace: true });
-    }
-  }, [searchParams, setSearchParams]);
+  // useEffect(() => {
+  //   if (searchParams.get("error") === "google") {
+  //     setFormError("Google sign-in failed or was cancelled. Please try again.");
+  //     const nextParams = new URLSearchParams(searchParams);
+  //     nextParams.delete("error");
+  //     setSearchParams(nextParams, { replace: true });
+  //   }
+  // }, [searchParams, setSearchParams]);
 
   const handleModeChange = (nextMode) => {
     setMode(nextMode);
