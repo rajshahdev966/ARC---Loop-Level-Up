@@ -6,7 +6,6 @@ import FilterBoard from "../components/FilterBoard";
 import ProblemCard from "../components/ProblemCard";
 import ProblemCardSkeleton from "../components/ProblemCardSkeleton";
 import ScrapboardEmptyState from "../components/ScrapboardEmptyState";
-import Footer from "../../../../shared/ui/components/Footer";
 import BrutalPagination from "../../../../shared/ui/components/BrutalPagination";
 import ArcModal from "../../../arc_modal/ui/pages/ArcModal";
 import { VisionBoardContext } from "../../../../config/VisionBoardContext";
@@ -56,8 +55,6 @@ const VisionBoard = () => {
           </section>
         </div>
       </main>
-
-      <Footer />
 
       <ArcModal />
     </div>

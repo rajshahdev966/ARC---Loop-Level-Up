@@ -1,7 +1,6 @@
 import React, { useContext } from "react";
 import { RiAddCircleLine, RiStickyNoteLine } from "@remixicon/react";
 import Navbar from "../../../../shared/ui/components/Navbar";
-import Footer from "../../../../shared/ui/components/Footer";
 import BrutalPagination from "../../../../shared/ui/components/BrutalPagination";
 import NoteModal from "../components/NoteModal";
 import ActionButtons from "../components/ActionButtons";
@@ -115,9 +114,6 @@ const StickyWall = () => {
           {showModal && <NoteModal />}
         </div>
       </main>
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 };
